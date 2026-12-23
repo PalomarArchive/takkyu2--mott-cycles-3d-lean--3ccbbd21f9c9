@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Mott.tag_pair",
+    "Mott.largest_pair",
+    "Mott.particle_basis",
+    "Mott.canonical_ensemble",
+    "Mott.joint_histories",
+    "Mott.equilibrium_response",
+    "Mott.mesh_observables",
+    "Mott.spacetime_activity",
+    "Mott.canonical_projection",
+    "Mott.charge_decay",
+    "Mott.joint_exits",
+    "Mott.separation3D",
+    "Mott.one_body_bound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

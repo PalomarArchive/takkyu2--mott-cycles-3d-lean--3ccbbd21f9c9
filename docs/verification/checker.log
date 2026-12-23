@@ -1,0 +1,30 @@
++   0.20 s  Local external checker: con-ron --jobs=2 --verified
++   0.32 s  WARNING: Sandbox disabled, this run is not trustworthy.
++   1.63 s  Resolving dependencies
++   1.63 s  Building Challenge
++   7.09 s  ⚠ [5240/5242] Replayed Challenge
++   7.09 s  warning: Challenge.lean:398:8: declaration uses `sorry`
++   7.09 s  warning: Challenge.lean:402:8: declaration uses `sorry`
++   7.09 s  warning: Challenge.lean:408:8: declaration uses `sorry`
++   7.09 s  warning: Challenge.lean:421:8: declaration uses `sorry`
++   7.09 s  warning: Challenge.lean:438:8: declaration uses `sorry`
++   7.09 s  warning: Challenge.lean:453:8: declaration uses `sorry`
++   7.09 s  warning: Challenge.lean:471:8: declaration uses `sorry`
++   7.09 s  warning: Challenge.lean:486:8: declaration uses `sorry`
++   7.09 s  warning: Challenge.lean:498:8: declaration uses `sorry`
++   7.09 s  warning: Challenge.lean:510:8: declaration uses `sorry`
++   7.09 s  warning: Challenge.lean:521:8: declaration uses `sorry`
++   7.09 s  warning: Challenge.lean:535:8: declaration uses `sorry`
++   7.09 s  warning: Challenge.lean:551:8: declaration uses `sorry`
++   7.09 s  Build completed successfully (5242 jobs).
++  14.33 s  Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Mott.tag_pair, Mott.largest_pair, Mott.particle_basis, Mott.canonical_ensemble, Mott.joint_histories, Mott.equilibrium_response, Mott.mesh_observables, Mott.spacetime_activity, Mott.canonical_projection, Mott.charge_decay, Mott.joint_exits, Mott.separation3D, Mott.one_body_bound, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
++  14.34 s  Building Solution
++  20.28 s  Build completed successfully (6000 jobs).
++  46.57 s  Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Mott.tag_pair, Mott.largest_pair, Mott.particle_basis, Mott.canonical_ensemble, Mott.joint_histories, Mott.equilibrium_response, Mott.mesh_observables, Mott.spacetime_activity, Mott.canonical_projection, Mott.charge_decay, Mott.joint_exits, Mott.separation3D, Mott.one_body_bound, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
++  46.57 s  Running con-ron kernel on solution
++  47.52 s  con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
++  78.61 s  con-ron: accepted 41852 declarations (--verified)
++  78.79 s  con-ron kernel accepts the solution
++  78.79 s  Running Lean default kernel on solution
++ 117.45 s  Lean default kernel accepts the solution
++ 117.46 s  Your solution is okay!

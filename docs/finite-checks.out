@@ -1,0 +1,6 @@
+3D torus L=3 N=V=27 U=1, exact integers and rational numbers
+zero time Z 973469712824056 P2 1/28 mean tag length 27/14
+nearest G, coefficient of B*r 27/14
+one axis W2, coefficient of (B*r)^3 19683/406
+stiffness/U, coefficient of B^2*r^3 6561/406
+two distinct exit sets joint 1/2 fourth power 1/16 product 1/4

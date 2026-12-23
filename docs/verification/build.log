@@ -1,0 +1,482 @@
+Started 2026-12-23T10:37:11.133586Z
+Package: 400 files, 1687816 bytes. Lean: 378 files, maximum 559 lines.
+Challenge: 559 lines, 25487 bytes. 13 statement slots, none in proof files.
+Solution: 374 modules, all reachable from Solution.
+Lean SHA256   01bfd69f2eec5b13ea746fa68587fcc7c9d862e0f2d0371f11a0a3fc422ebf13
+Inputs SHA256 e4e74988e5baf3603f208146748e3f4285107d8ec5441ab1c150263dfa6e262b
+Up to 2 worker(s), one thread per Lean worker, PYTHONHASHSEED=0.
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+All 9 pinned dependency trees clean. Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+Build directory: .lake/verify-ymjw31m6
+Preserved previous local artifacts outside the build path.
+Starting Challenge
+⚠ [5240/5242] Built Challenge (5.8s)
+warning: Challenge.lean:398:8: declaration uses `sorry`
+warning: Challenge.lean:402:8: declaration uses `sorry`
+warning: Challenge.lean:408:8: declaration uses `sorry`
+warning: Challenge.lean:421:8: declaration uses `sorry`
+warning: Challenge.lean:438:8: declaration uses `sorry`
+warning: Challenge.lean:453:8: declaration uses `sorry`
+warning: Challenge.lean:471:8: declaration uses `sorry`
+warning: Challenge.lean:486:8: declaration uses `sorry`
+warning: Challenge.lean:498:8: declaration uses `sorry`
+warning: Challenge.lean:510:8: declaration uses `sorry`
+warning: Challenge.lean:521:8: declaration uses `sorry`
+warning: Challenge.lean:535:8: declaration uses `sorry`
+warning: Challenge.lean:551:8: declaration uses `sorry`
+Build completed successfully (5242 jobs).
+Completed Challenge in 13.71 s
+Starting Solution
+✔ [3103/3113] Built Mott.Cycles (3.0s)
+✔ [3109/3161] Built Mott.Occupation (2.0s)
+✔ [3619/3623] Built Mott.Hops (3.3s)
+✔ [3621/3693] Built Mott.Projection (2.5s)
+✔ [5151/5171] Built Mott.Counting (2.5s)
+✔ [5153/5171] Built Mott.Gibbs (4.5s)
+✔ [5154/5171] Built Mott.Cubic (3.4s)
+✔ [5157/5173] Built Mott.Canonical (3.5s)
+✔ [5159/5181] Built Mott.Paths (6.2s)
+✔ [5163/5181] Built Mott.Winding (3.6s)
+✔ [5170/5185] Built Mott.Insertion (3.1s)
+✔ [5172/5193] Built Mott.Twist (3.8s)
+✔ [5180/5195] Built Mott.Character (6.3s)
+✔ [5187/5239] Built Mott.Moments (3.3s)
+✔ [5267/5271] Built Mott.Curvature (6.1s)
+✔ [5269/5309] Built Mott.ProductLimit (2.5s)
+✔ [5271/5319] Built Mott.OccupationCount (2.8s)
+✔ [5273/5321] Built Mott.Atomic (2.0s)
+✔ [5275/5321] Built Mott.LayerHops (2.9s)
+✔ [5276/5321] Built Mott.Synchronous (4.2s)
+✔ [5279/5331] Built Mott.Degree (2.7s)
+✔ [5280/5331] Built Mott.Mesh (2.7s)
+✔ [5283/5331] Built Mott.RowBound (3.3s)
+✔ [5285/5331] Built Mott.Tilt (5.9s)
+✔ [5286/5331] Built Mott.Slots (2.0s)
+✔ [5289/5331] Built Mott.Layer (3.2s)
+✔ [5291/5331] Built Mott.TiltBound (3.4s)
+✔ [5292/5331] Built Mott.SlotTrace (3.1s)
+✔ [5295/5331] Built Mott.LayerSum (2.8s)
+✔ [5297/5331] Built Mott.Forget (2.5s)
+✔ [5299/5331] Built Mott.Draw (2.9s)
+✔ [5301/5331] Built Mott.DrawWeight (2.7s)
+✔ [5303/5355] Built Mott.Segment (3.8s)
+✔ [5305/5355] Built Mott.Neighborhood (2.1s)
+✔ [5306/5355] Built Mott.Tape (3.4s)
+✔ [5309/5355] Built Mott.Animals (2.3s)
+✔ [5310/5355] Built Mott.Reference (3.5s)
+✔ [5313/5355] Built Mott.Gas (2.5s)
+✔ [5314/5379] Built Mott.RefTape (3.6s)
+✔ [5317/5379] Built Mott.Erase (2.9s)
+✔ [5318/5383] Built Mott.RefMass (3.3s)
+✔ [5321/5383] Built Mott.Mean (2.4s)
+✔ [5322/5383] Built Mott.Activity (3.7s)
+✔ [5325/5383] Built Mott.Weighted (2.6s)
+✔ [5326/5385] Built Mott.CellCost (3.7s)
+✔ [5329/5385] Built Mott.Level (3.5s)
+✔ [5330/5397] Built Mott.Pay (2.8s)
+✔ [5333/5397] Built Mott.Step (3.2s)
+✔ [5334/5397] Built Mott.StripBound (3.2s)
+✔ [5337/5397] Built Mott.Central (2.8s)
+✔ [5338/5397] Built Mott.Rates (3.1s)
+✔ [5341/5397] Built Mott.Toggle (3.1s)
+✔ [5342/5397] Built Mott.Film (3.1s)
+✔ [5345/5397] Built Mott.Regular (3.1s)
+✔ [5346/5401] Built Mott.FilmBound (2.7s)
+✔ [5349/5401] Built Mott.Light (5.8s)
+✔ [5350/5401] Built Mott.Board (4.3s)
+✔ [5353/5401] Built Mott.Coins (2.9s)
+✔ [5355/5405] Built Mott.SpaceTime (3.3s)
+✔ [5356/5405] Built Mott.Target (2.5s)
+✔ [5359/5405] Built Mott.Given (2.0s)
+✔ [5361/5405] Built Mott.Arcs (3.1s)
+✔ [5362/5405] Built Mott.Splice (4.7s)
+✔ [5365/5433] Built Mott.Pins (2.0s)
+✔ [5367/5433] Built Mott.Sealed (2.0s)
+✔ [5369/5433] Built Mott.EntropyScalar (5.4s)
+✔ [5371/5433] Built Mott.Factor (4.3s)
+✔ [5373/5433] Built Mott.Likelihood (2.4s)
+✔ [5375/5433] Built Mott.Core (4.7s)
+✔ [5376/5433] Built Mott.Merge (3.6s)
+✔ [5379/5433] Built Mott.Reading (2.3s)
+✔ [5381/5433] Built Mott.Decompose (2.7s)
+✔ [5383/5433] Built Mott.Reveal (1.9s)
+✔ [5385/5433] Built Mott.Fugacity (1.9s)
+✔ [5387/5433] Built Mott.Entropy (1.8s)
+✔ [5388/5433] Built Mott.Flux (2.1s)
+✔ [5390/5433] Built Mott.Static (3.0s)
+✔ [5393/5433] Built Mott.Switches (1.0s)
+✔ [5394/5433] Built Mott.DistanceFilm (3.9s)
+✔ [5395/5433] Built Mott.Gauge (2.2s)
+✔ [5397/5433] Built Mott.Bias (2.8s)
+✔ [5401/5433] Built Mott.Flow (1.0s)
+✔ [5402/5433] Built Mott.Center (2.7s)
+✔ [5405/5433] Built Mott.Exposure (2.3s)
+✔ [5407/5433] Built Mott.Coefficient (2.9s)
+✔ [5409/5433] Built Mott.PinFlux (2.0s)
+✔ [5411/5433] Built Mott.OpenSum (2.1s)
+✔ [5412/5433] Built Mott.Replacement (2.2s)
+✔ [5413/5433] Built Mott.Charge (2.4s)
+✔ [5417/5433] Built Mott.FluxEnergy (1.0s)
+✔ [5419/5433] Built Mott.OpenDecay (2.0s)
+✔ [5421/5433] Built Mott.Rise (2.3s)
+✔ [5423/5433] Built Mott.StiffDecay (2.7s)
+✔ [5425/5433] Built Mott.HighPath (1.8s)
+✔ [5427/5433] Built Mott.ChargeDecay (3.1s)
+✔ [5429/5433] Built Mott.Bootstrap (3.2s)
+✔ [5431/5435] Built Mott.Exit (1.8s)
+✔ [5433/5437] Built Mott.Series (2.1s)
+✔ [5435/5445] Built Mott.Sample (1.8s)
+✔ [5437/5459] Built Mott.Route (2.6s)
+✔ [5439/5459] Built Mott.Routing (2.9s)
+✔ [5441/5465] Built Mott.Reservoir (1.8s)
+✔ [5443/5467] Built Mott.Pairs (2.4s)
+✔ [5444/5467] Built Mott.Reel (3.4s)
+✔ [5447/5467] Built Mott.Slice (2.2s)
+✔ [5449/5467] Built Mott.Constrained (2.6s)
+✔ [5451/5483] Built Mott.ReelTrace (2.1s)
+✔ [5453/5483] Built Mott.Gain (2.5s)
+✔ [5455/5483] Built Mott.Short (1.9s)
+✔ [5457/5483] Built Mott.Dial (1.9s)
+✔ [5459/5497] Built Mott.Round (1.9s)
+✔ [5461/5497] Built Mott.AtCut (1.8s)
+✔ [5463/5497] Built Mott.SplitJoin (1.7s)
+✔ [5465/5505] Built Mott.ArrayLaw (1.7s)
+✔ [5467/5505] Built Mott.Chart (2.2s)
+✔ [5469/5505] Built Mott.Words (2.1s)
+✔ [5471/5505] Built Mott.Contact (2.2s)
+✔ [5473/5531] Built Mott.Transfer (2.1s)
+✔ [5475/5531] Built Mott.Actual (3.4s)
+✔ [5476/5531] Built Mott.Affected (2.5s)
+✔ [5478/5531] Built Mott.Sway (2.1s)
+✔ [5481/5531] Built Mott.Opening (2.3s)
+✔ [5482/5531] Built Mott.CycleCount (2.8s)
+✔ [5484/5531] Built Mott.StationaryTest (1.0s)
+✔ [5487/5531] Built Mott.MarkStep (2.7s)
+✔ [5488/5535] Built Mott.Parcel (2.5s)
+✔ [5489/5535] Built Mott.BalanceRule (2.2s)
+✔ [5491/5549] Built Mott.Device (1.8s)
+✔ [5496/5549] Built Mott.Tally (2.3s)
+✔ [5497/5549] Built Mott.ApplyTracks (2.4s)
+✔ [5501/5561] Built Mott.Threshold (2.3s)
+✔ [5507/5561] Built Mott.TotalHops (2.4s)
+✔ [5508/5561] Built Mott.TrackWeight (2.2s)
+✔ [5514/5561] Built Mott.LocalAction (2.0s)
+✔ [5517/5561] Built Mott.BoxGrid (1.8s)
+✔ [5518/5561] Built Mott.LoadBound (2.4s)
+✔ [5521/5561] Built Mott.Columns (2.5s)
+✔ [5522/5561] Built Mott.PhysicalExchange (2.7s)
+✔ [5525/5561] Built Mott.Holes (2.1s)
+✔ [5526/5561] Built Mott.Ineligible (2.6s)
+✔ [5529/5561] Built Mott.MeshLaw (2.1s)
+✔ [5531/5561] Built Mott.SwapDrift (1.0s)
+✔ [5533/5561] Built Mott.SingleSites (1.9s)
+✔ [5535/5561] Built Mott.ParcelSway (1.0s)
+✔ [5537/5561] Built Mott.Uniform (2.2s)
+✔ [5539/5561] Built Mott.SmallMass (1.9s)
+✔ [5541/5561] Built Mott.Averaged (1.8s)
+✔ [5542/5565] Built Mott.Clipped (2.6s)
+✔ [5545/5565] Built Mott.LocalBalance (2.6s)
+✔ [5546/5565] Built Mott.CycleVector (2.5s)
+✔ [5549/5589] Built Mott.Face (2.5s)
+✔ [5551/5589] Built Mott.Normalized (2.3s)
+✔ [5552/5589] Built Mott.BlockIndex (1.9s)
+✔ [5554/5589] Built Mott.CubeMean (1.9s)
+✔ [5557/5589] Built Mott.Mosaic (1.7s)
+✔ [5559/5589] Built Mott.Division (1.7s)
+✔ [5561/5589] Built Mott.Coarse (2.3s)
+✔ [5563/5589] Built Mott.Forest (1.0s)
+✔ [5565/5589] Built Mott.Samplers (2.0s)
+✔ [5567/5589] Built Mott.Packing (1.9s)
+✔ [5569/5589] Built Mott.Strata (1.8s)
+✔ [5571/5589] Built Mott.TraceBound (2.2s)
+✔ [5573/5589] Built Mott.StrataGain (3.0s)
+✔ [5575/5589] Built Mott.Anchors (2.0s)
+✔ [5577/5589] Built Mott.Close (2.0s)
+✔ [5579/5589] Built Mott.Clamp (2.6s)
+✔ [5581/5589] Built Mott.Terrain (1.8s)
+✔ [5583/5589] Built Mott.Repaired (2.3s)
+✔ [5585/5589] Built Mott.Refinement (2.2s)
+✔ [5587/5607] Built Mott.SpatialFlow (2.0s)
+✔ [5589/5607] Built Mott.Legs (3.3s)
+✔ [5591/5607] Built Mott.JumpCount (2.4s)
+✔ [5593/5617] Built Mott.DegreeWeight (1.8s)
+✔ [5595/5617] Built Mott.Thin (2.3s)
+✔ [5596/5617] Built Mott.Schedule (2.1s)
+✔ [5599/5617] Built Mott.Perturb (2.1s)
+✔ [5601/5617] Built Mott.Trip (2.4s)
+✔ [5603/5617] Built Mott.Suppress (1.6s)
+✔ [5605/5617] Built Mott.TripFilm (1.9s)
+✔ [5607/5635] Built Mott.Proposal (1.6s)
+✔ [5609/5635] Built Mott.TripWeight (1.9s)
+✔ [5611/5647] Built Mott.Debris (1.5s)
+✔ [5615/5651] Built Mott.TripSupport (1.9s)
+✔ [5616/5651] Built Mott.Chimes (1.9s)
+✔ [5617/5651] Built Mott.WindowBound (1.7s)
+✔ [5621/5655] Built Mott.MarkGrid (1.7s)
+✔ [5623/5661] Built Mott.Bell (1.9s)
+✔ [5625/5661] Built Mott.Lottery (2.2s)
+✔ [5627/5667] Built Mott.TickRate (2.2s)
+✔ [5629/5687] Built Mott.TripCover (2.1s)
+✔ [5631/5691] Built Mott.OffLayer (2.3s)
+✔ [5633/5691] Built Mott.StrayRate (2.0s)
+✔ [5635/5691] Built Mott.Pull (2.1s)
+✔ [5637/5691] Built Mott.Clearance (4.3s)
+✔ [5639/5729] Built Mott.Traffic (2.3s)
+✔ [5641/5729] Built Mott.Observation (3.6s)
+✔ [5643/5739] Built Mott.WindowGas (3.5s)
+✔ [5645/5739] Built Mott.Walker (2.3s)
+✔ [5646/5739] Built Mott.Heat (2.5s)
+✔ [5649/5739] Built Mott.Calendar (2.3s)
+✔ [5651/5739] Built Mott.Average (2.2s)
+✔ [5652/5739] Built Mott.Overlap (2.1s)
+✔ [5655/5749] Built Mott.MeshSize (2.4s)
+✔ [5657/5749] Built Mott.Drift (2.6s)
+✔ [5658/5757] Built Mott.Band (2.9s)
+✔ [5661/5799] Built Mott.Accuracy (2.1s)
+✔ [5663/5799] Built Mott.Concentration (1.9s)
+✔ [5664/5799] Built Mott.Diffusion (2.3s)
+✔ [5665/5807] Built Mott.Relative (2.1s)
+✔ [5669/5807] Built Mott.Trials (2.4s)
+✔ [5671/5807] Built Mott.SquareRadius (3.1s)
+✔ [5672/5807] Built Mott.Crowd (2.3s)
+✔ [5673/5807] Built Mott.Direction (1.9s)
+✔ [5677/5807] Built Mott.Blocks (2.6s)
+✔ [5679/5807] Built Mott.Watch (2.4s)
+✔ [5680/5807] Built Mott.Landing (3.4s)
+✔ [5683/5811] Built Mott.TimeChoice (2.3s)
+✔ [5685/5811] Built Mott.Visitors (2.1s)
+✔ [5686/5811] Built Mott.RadiusLaw (2.7s)
+✔ [5689/5815] Built Mott.Drive (2.0s)
+✔ [5691/5837] Built Mott.Contract (2.4s)
+✔ [5693/5839] Built Mott.Advance (2.8s)
+✔ [5695/5839] Built Mott.Interior (2.5s)
+✔ [5697/5845] Built Mott.Geodesic (2.2s)
+✔ [5699/5845] Built Mott.Corridor (2.3s)
+✔ [5701/5855] Built Mott.Detour (1.0s)
+✔ [5703/5855] Built Mott.Programme (2.4s)
+✔ [5705/5855] Built Mott.Mask (3.7s)
+✔ [5707/5855] Built Mott.Frame (2.6s)
+✔ [5709/5887] Built Mott.Register (2.5s)
+✔ [5711/5909] Built Mott.Seats (2.0s)
+✔ [5713/5919] Built Mott.Launch (1.0s)
+✔ [5715/5989] Built Mott.Carry (2.2s)
+✔ [5717/5989] Built Mott.Endpoints (1.9s)
+✔ [5720/6000] Built Mott.Align (2.2s)
+✔ [5722/6000] Built Mott.SpatialSum (1.0s)
+✔ [5724/6000] Built Mott.Threads (2.4s)
+✔ [5726/6000] Built Mott.Model (2.5s)
+✔ [5728/6000] Built Mott.Schur (2.1s)
+✔ [5730/6000] Built Mott.Names (2.3s)
+✔ [5732/6000] Built Mott.OneBody (2.0s)
+✔ [5734/6000] Built Mott.Stage (2.0s)
+✔ [5736/6000] Built Mott.Pulse (2.2s)
+✔ [5737/6000] Built Mott.Ordered (1.9s)
+✔ [5740/6000] Built Mott.Overlay (2.5s)
+✔ [5742/6000] Built Mott.System (2.8s)
+✔ [5744/6000] Built Mott.Recognize (1.0s)
+✔ [5745/6000] Built Mott.Readout (2.3s)
+✔ [5748/6000] Built Mott.Address (2.4s)
+✔ [5749/6000] Built Mott.Display (2.9s)
+✔ [5750/6000] Built Mott.Lap (2.3s)
+✔ [5751/6000] Built Mott.Rewind (2.4s)
+✔ [5756/6000] Built Mott.Watched (3.4s)
+✔ [5757/6000] Built Mott.Picker (2.9s)
+✔ [5760/6000] Built Mott.Crossing (2.6s)
+✔ [5761/6000] Built Mott.Independent (1.9s)
+✔ [5762/6000] Built Mott.Scanner (2.1s)
+✔ [5766/6000] Built Mott.LiveView (2.3s)
+✔ [5768/6000] Built Mott.RealRisk (2.4s)
+✔ [5770/6000] Built Mott.Plan (2.2s)
+✔ [5772/6000] Built Mott.ReverseSpeed (2.5s)
+✔ [5773/6000] Built Mott.NoHit (2.7s)
+✔ [5776/6000] Built Mott.Back (2.5s)
+✔ [5778/6000] Built Mott.Stop (2.7s)
+✔ [5780/6000] Built Mott.Survey (2.4s)
+✔ [5782/6000] Built Mott.Current (3.6s)
+✔ [5784/6000] Built Mott.Uphill (2.5s)
+✔ [5786/6000] Built Mott.Freed (2.8s)
+✔ [5787/6000] Built Mott.PriorPath (2.9s)
+✔ [5790/6000] Built Mott.Clocked (2.2s)
+✔ [5792/6000] Built Mott.Peak (2.0s)
+✔ [5793/6000] Built Mott.Debit (2.5s)
+✔ [5796/6000] Built Mott.Motion (2.4s)
+✔ [5798/6000] Built Mott.Track (2.5s)
+✔ [5800/6000] Built Mott.LocalBound (2.9s)
+✔ [5802/6000] Built Mott.Venue (2.6s)
+✔ [5804/6000] Built Mott.Trail (1.0s)
+✔ [5805/6000] Built Mott.Plot (2.4s)
+✔ [5806/6000] Built Mott.Atlas (2.2s)
+✔ [5810/6000] Built Mott.Radii (2.3s)
+✔ [5812/6000] Built Mott.Inspect (2.6s)
+✔ [5814/6000] Built Mott.Quiet (3.6s)
+✔ [5816/6000] Built Mott.RowDebit (2.1s)
+✔ [5818/6000] Built Mott.FitRow (2.5s)
+✔ [5820/6000] Built Mott.Layout (2.5s)
+✔ [5822/6000] Built Mott.Twigs (2.8s)
+✔ [5823/6000] Built Mott.HighRows (2.8s)
+✔ [5826/6000] Built Mott.Descent (3.1s)
+✔ [5827/6000] Built Mott.Spawn (2.7s)
+✔ [5828/6000] Built Mott.Coloring (3.1s)
+✔ [5829/6000] Built Mott.Probe (2.9s)
+✔ [5834/6000] Built Mott.Clearing (2.5s)
+✔ [5835/6000] Built Mott.Sapling (2.7s)
+✔ [5836/6000] Built Mott.Precursors (2.6s)
+✔ [5840/6000] Built Mott.Garland (3.4s)
+✔ [5841/6000] Built Mott.Spine (2.6s)
+✔ [5842/6000] Built Mott.ReturnBill (3.8s)
+✔ [5843/6000] Built Mott.Aim (2.7s)
+✔ [5848/6000] Built Mott.Rare (2.5s)
+✔ [5849/6000] Built Mott.ProbeMean (2.4s)
+✔ [5852/6000] Built Mott.Canopy (2.5s)
+✔ [5854/6000] Built Mott.SparseRisk (2.7s)
+✔ [5856/6000] Built Mott.MissMean (3.5s)
+✔ [5858/6000] Built Mott.Clump (2.4s)
+✔ [5860/6000] Built Mott.Regroup (2.6s)
+✔ [5862/6000] Built Mott.DarkRisk (2.4s)
+✔ [5864/6000] Built Mott.Season (2.8s)
+✔ [5866/6000] Built Mott.Sheet (2.4s)
+✔ [5868/6000] Built Mott.Orchard (3.2s)
+✔ [5870/6000] Built Mott.Retained (3.3s)
+✔ [5872/6000] Built Mott.Avoidance (2.4s)
+✔ [5874/6000] Built Mott.Harbor (2.5s)
+✔ [5876/6000] Built Mott.SoloFeed (3.9s)
+✔ [5878/6000] Built Mott.RewindCut (3.1s)
+✔ [5880/6000] Built Mott.Bright (5.0s)
+✔ [5882/6000] Built Mott.Fence (3.2s)
+✔ [5884/6000] Built Mott.Radial (2.6s)
+✔ [5886/6000] Built Mott.Incidence (2.6s)
+✔ [5888/6000] Built Mott.Physical (2.7s)
+✔ [5890/6000] Built Mott.PlotTree (2.7s)
+✔ [5892/6000] Built Mott.Remote (2.8s)
+✔ [5893/6000] Built Mott.CubeAccess (2.7s)
+✔ [5896/6000] Built Mott.Brief (2.6s)
+✔ [5897/6000] Built Mott.CellAtlas (2.7s)
+✔ [5900/6000] Built Mott.Subdivision (2.6s)
+✔ [5902/6000] Built Mott.StrataSparse (3.3s)
+✔ [5904/6000] Built Mott.Realization (2.7s)
+✔ [5906/6000] Built Mott.Extract (3.4s)
+✔ [5908/6000] Built Mott.PlotLaw (2.5s)
+✔ [5910/6000] Built Mott.Vacancy (2.8s)
+✔ [5911/6000] Built Mott.PlotLimit (2.5s)
+✔ [5914/6000] Built Mott.FaceCount (3.0s)
+✔ [5915/6000] Built Mott.Scarce (2.2s)
+✔ [5918/6000] Built Mott.Fast (2.6s)
+✔ [5919/6000] Built Mott.Population (2.5s)
+✔ [5922/6000] Built Mott.Representative (2.5s)
+✔ [5924/6000] Built Mott.Poor (2.4s)
+✔ [5926/6000] Built Mott.PoorAverage (2.4s)
+✔ [5928/6000] Built Mott.Conditional (2.0s)
+✔ [5930/6000] Built Mott.History (2.9s)
+✔ [5932/6000] Built Mott.Screening (2.7s)
+✔ [5934/6000] Built Mott.Panel (19s)
+✔ [5936/6000] Built Mott.Gather (3.4s)
+✔ [5938/6000] Built Mott.PanelGain (1.9s)
+✔ [5940/6000] Built Mott.InsertionTime (2.2s)
+✔ [5942/6000] Built Mott.Funding (2.4s)
+✔ [5944/6000] Built Mott.ChooseCuts (2.2s)
+✔ [5946/6000] Built Mott.Measurements (2.1s)
+✔ [5948/6000] Built Mott.ProjectedMesh (2.4s)
+✔ [5950/6000] Built Mott.Extent (2.2s)
+✔ [5952/6000] Built Mott.Radix (2.3s)
+✔ [5954/6000] Built Mott.Brackets (2.3s)
+✔ [5956/6000] Built Mott.Climb (2.3s)
+✔ [5958/6000] Built Mott.Geometry (2.5s)
+✔ [5960/6000] Built Mott.SmallPowers (2.3s)
+✔ [5962/6000] Built Mott.Dilution (2.6s)
+✔ [5964/6000] Built Mott.RiskScale (2.8s)
+✔ [5966/6000] Built Mott.Quality (2.5s)
+✔ [5968/6000] Built Mott.CutScale (2.3s)
+✔ [5970/6000] Built Mott.FinancialScale (2.4s)
+✔ [5972/6000] Built Mott.InsertPrice (2.6s)
+✔ [5974/6000] Built Mott.ScaleValues (2.6s)
+✔ [5976/6000] Built Mott.Resize (2.1s)
+✔ [5978/6000] Built Mott.Growth (1.0s)
+✔ [5980/6000] Built Mott.Moderate (2.8s)
+✔ [5982/6000] Built Mott.Sizing (2.2s)
+✔ [5984/6000] Built Mott.RowCount (2.3s)
+✔ [5986/6000] Built Mott.ClockBase (2.3s)
+✔ [5988/6000] Built Mott.ClockSheet (2.2s)
+✔ [5990/6000] Built Mott.ClockTail (2.4s)
+✔ [5992/6000] Built Mott.ClockErrors (2.5s)
+✔ [5994/6000] Built Mott.ClockOutlook (2.2s)
+✔ [5996/6000] Built Mott.Separation (2.1s)
+✔ [5998/6000] Built Solution (2.4s)
+Build completed successfully (6000 jobs).
+Completed Solution in 997.86 s
+--- Axioms.lean ---
+'Mott.tag_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mott.largest_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mott.particle_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mott.canonical_ensemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mott.joint_histories' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mott.equilibrium_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mott.mesh_observables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mott.spacetime_activity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mott.canonical_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mott.charge_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mott.joint_exits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mott.separation3D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mott.one_body_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- .lake/verify-ymjw31m6/Restated.lean ---
+'Restated.tag_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Restated.largest_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Restated.particle_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Restated.canonical_ensemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Restated.joint_histories' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Restated.equilibrium_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Restated.mesh_observables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Restated.spacetime_activity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Restated.canonical_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Restated.charge_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Restated.joint_exits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Restated.separation3D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Restated.one_body_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- scripts/Units.lean ---
+'_private.scripts.Units.0.UnitsCheck.expanded_pair_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.scripts.Units.0.UnitsCheck.physical_units_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+--- scripts/finite_checks.py ---
+3D torus L=3 N=V=27 U=1, exact integers and rational numbers
+zero time Z 973469712824056 P2 1/28 mean tag length 27/14
+nearest G, coefficient of B*r 27/14
+one axis W2, coefficient of (B*r)^3 19683/406
+stiffness/U, coefficient of B^2*r^3 6561/406
+two distinct exit sets joint 1/2 fourth power 1/16 product 1/4
+Checked 13 public targets, 13 independent restatements, physical-unit conversion, and exact 27-particle arithmetic.
+Starting module, declaration and interface audit
+Checked module inventory for all 374 solution modules.
+Recorded dependencies for 44377 declarations, including external libraries.
+Solution checked 7000 entries (6986 distinct names), including 5095 theorem and 1547 definition entries.
+Challenge model checked 129 entries (129 distinct names), including 26 theorem and 103 definition entries.
+13 independent statement placeholders, outside the solution.
+103 model declarations match, including their definition bodies.
+Verified types and dependencies for all 13 comparison targets.
+Local interface check only. No export or kernel replay.
+Completed module, declaration and interface audit in 14.00 s
+Package: 400 files, 1687816 bytes. Lean: 378 files, maximum 559 lines.
+Challenge: 559 lines, 25487 bytes. 13 statement slots, none in proof files.
+Solution: 374 modules, all reachable from Solution.
+Lean SHA256   01bfd69f2eec5b13ea746fa68587fcc7c9d862e0f2d0371f11a0a3fc422ebf13
+Inputs SHA256 e4e74988e5baf3603f208146748e3f4285107d8ec5441ab1c150263dfa6e262b
+All local Lean checks passed in 1035.23 s.
+     1035.64 real       504.04 user       348.46 sys
+          3974512640  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+            49990501  page reclaims
+              190571  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+              105479  voluntary context switches
+             9796781  involuntary context switches
+          4810483342  instructions retired
+          1965871405  cycles elapsed
+            17957392  peak memory footprint
+Ended 2026-12-23T10:54:26.792805Z (elapsed 1035.65s, exit 0)

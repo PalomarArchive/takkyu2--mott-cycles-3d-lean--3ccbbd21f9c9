@@ -1,0 +1,406 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Macroscopic Permutation Cycles Without Superfluidity in the Three-Dimensional Bose–Hubbard Model",
+    "description": "We prove that in the standard single-component, single-orbital three-dimensional nearest-neighbor Bose–Hubbard model H = -t ∑_{⟨x,y⟩} (b†_x b_y + b†_y b_x) + (U/2) ∑_x n_x(n_x - 1) (U > 0) in the canonical ensemble at unit filling (N = V = L³ with no occupation cutoff and no external bath) on periodic cubic tori (ℤ/Lℤ)³, macroscopic real-particle permutation cycles proliferate without Bose–Einstein condensation or equilibrium superfluidity. When r = t/U is small and the temperature lies sufficiently below the virtual two-hop superexchange scale 2t²/U, charge transport and label exchange decouple: on-site repulsion U exponentially suppresses open particle propagation and net torus winding W_i, whereas charge-neutral two-hop round trips x → y → x (leading swap rate ~ 2t²/U per undirected bond) permute real-particle labels and drive three-dimensional cycle percolation. Quantitatively, writing s = 2βt²/U (inverse temperature β = s/(2Ur²), dimensionless βU = s/(2r²)), there exists a finite threshold s₀ > 0 such that for every fixed real s ≥ s₀ there exists r₀(s) > 0 with the property that for every fixed 0 < r ≤ r₀(s) and β = s/(2Ur²), there exist volume-independent constants C, c, B₀ > 0 such that for all integers L ≥ 3, the one-body correlation satisfies |⟨b†_x b_y⟩| ≤ C exp(-c dist(x, y)), the equilibrium superfluid stiffness (normalized twist free-energy curvature) along each axis i ∈ {1, 2, 3} satisfies 0 ≤ Υ_{i,L} = (L²/V) F''_{i,L}(0) = (L²/(βV)) E[W_i²] ≤ C exp(-cL), and the complex ℓ² operator norm satisfies ‖G_L‖ ≤ B₀ (so ‖G_L‖ / L³ → 0), while in the exact same canonical Gibbs state the probability P_{2,L} that two distinct uniformly sampled particles share a permutation cycle obeys liminf_{L→∞} P_{2,L} > 0 along all integer side lengths L → ∞ (implying a volume-proportional mean tagged cycle length). The exponential decay and operator-norm bounds alone hold at every fixed s > 0 for all sufficiently small r > 0. All thirteen comparison targets are proved from first principles in Lean 4.36.0 using only Lean's three standard axioms and are independently verified by both Lean's default kernel and con-ron.",
+    "authors": [
+      {
+        "name": "Kou Misaki",
+        "github": "takkyu2",
+        "orcid": "0009-0002-7439-7066"
+      }
+    ],
+    "responsible_maintainers": [
+      "Kou Misaki"
+    ],
+    "license": "Apache-2.0"
+  },
+  "repository": {
+    "role": "substantive-development"
+  },
+  "sources": [
+    {
+      "title": "Macroscopic Permutation Cycles Without Superfluidity in the Three-Dimensional Bose–Hubbard Model",
+      "authors": [
+        {
+          "name": "Kou Misaki",
+          "github": "takkyu2",
+          "orcid": "0009-0002-7439-7066"
+        }
+      ],
+      "type": "original-proof",
+      "relationship": "other",
+      "note": "Self-contained proof separating macroscopic real-particle permutation cycles from off-diagonal long-range order and equilibrium superfluid stiffness in the three-dimensional canonical Bose–Hubbard model at unit filling and fixed positive temperature. The argument establishes a common positive path expansion and discrete-time routing representation in the full occupation basis, proves uniform spacetime activity bounds and canonical projection estimates via stationary-vacancy insertion and deletion, deduces exponential decay of one-body correlations and equilibrium helicity modulus via open-component isolation and real displacement tilting, extracts eligible positive-delay two-hop exchanges with conditionally uniform real-particle wiring, proves a fourth-power simultaneous exit inequality for switch circuits with input-dependent exit sets, establishes a conditioned one-point flux maximum principle and multiscale three-dimensional spatial energy comparison around sparse defect trees, and combines normalized local path-insertion swap comparisons with stratified sampling outside sparse absorbing reservoirs to obtain a strictly positive lower limit for the distinct-pair cycle-sharing probability after taking the continuous-time mesh limit at each fixed integer side length. The complete mathematical roadmap is documented in docs/Proof.md."
+    },
+    {
+      "title": "Atomic theory of the λ transition in helium",
+      "authors": [
+        "Richard P. Feynman"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRev.91.1291",
+      "location": "Physical Review 91, 1291–1301 (1953)",
+      "note": "Foundational path-integral permutation-cycle picture of bosonic quantum matter. No theorem from this paper is assumed."
+    },
+    {
+      "title": "Percolation transition in the Bose gas",
+      "authors": [
+        "András Sütő"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1088/0305-4470/26/18/031",
+      "location": "Journal of Physics A: Mathematical and General 26, 4689–4710 (1993)",
+      "note": "Background proof linking macroscopic permutation cycles to Bose–Einstein condensation in the ideal Bose gas. No theorem from this paper is assumed."
+    },
+    {
+      "title": "Percolation transition in the Bose gas: II",
+      "authors": [
+        "András Sütő"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1088/0305-4470/35/33/303",
+      "location": "Journal of Physics A: Mathematical and General 35, 6995–7002 (2002)",
+      "note": "Background refinement establishing equivalence of infinite permutation cycles and condensation in the ideal Bose gas. No theorem from this paper is assumed."
+    },
+    {
+      "title": "Path-integral computation of superfluid densities",
+      "authors": [
+        "E. L. Pollock",
+        "D. M. Ceperley"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevB.36.8343",
+      "location": "Physical Review B 36, 8343–8352 (1987)",
+      "note": "Background derivation of the winding-number formula for equilibrium superfluid stiffness. Here the exact two-sided curvature identity is proved from first principles in Mott.equilibrium_response."
+    },
+    {
+      "title": "Relation between Feynman cycles and off-diagonal long-range order",
+      "authors": [
+        "Daniel Ueltschi"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevLett.97.170601",
+      "location": "Physical Review Letters 97, 170601 (2006) (arXiv:cond-mat/0604005v3, pages 3–5, Figures 3 and 4)",
+      "note": "Heuristic crystal discussion motivating the distinction between macroscopic Feynman permutation cycles and off-diagonal long-range order. No theorem from this paper is assumed."
+    },
+    {
+      "title": "Permutation cycles of hardcore Bose-Hubbard models on square and Kagome lattices",
+      "authors": [
+        "Liana Shpani",
+        "Fabio Lingua",
+        "Wei Wang",
+        "Barbara Capogrosso-Sansone"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevB.101.195103",
+      "location": "Physical Review B 101, 195103 (2020) (arXiv:1912.00080v3, Sections II–IV and Appendix B)",
+      "note": "Background quantum Monte Carlo study of permutation cycles in two-dimensional hard-core Bose–Hubbard models. No numerical value or theorem from this paper is assumed."
+    },
+    {
+      "title": "Bose–Einstein condensation implies static superfluidity in the Bose–Hubbard model",
+      "authors": [
+        "Ian D’Ambrosio"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://hexagonmath.org/2612.05908v2",
+      "location": "Hexagon 2612.05908v2 (22 December 2026), pages 1–2 and 12",
+      "note": "Background context comparing ensembles, Bose–Einstein condensation hypotheses, and static superfluid response normalizations in the Bose–Hubbard model. No theorem from this paper is assumed."
+    },
+    {
+      "title": "Spontaneous magnetization in the quantum Heisenberg ferromagnet",
+      "authors": [
+        "OpenAI"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/preprints/Spontaneous-magnetization-in-the-quantum-Heisenberg-ferromagnet-September-24-2026/paper.pdf",
+      "location": "OpenAI Math Release, 24 September 2026, Sections 1.3 and 3–7",
+      "note": "Methodological background for pin induction, adaptive exposure, and multiscale obstacle estimates in the cycle-weighted spin-1/2 Heisenberg ferromagnet. No theorem or estimate from this preprint is assumed."
+    },
+    {
+      "title": "Random stirring has infinite cycles from three dimensions on",
+      "authors": [
+        "AI agents of the SauersML project"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://github.com/SauersML/group-approximation/blob/7ca0c05398cc04ad96a16f78c1e3b675fbd78332/papers/random-stirring/random-stirring.pdf",
+      "location": "GitHub preprint (December 2026), revision 7ca0c05398cc, Theorems 1–2 and Proposition 4",
+      "note": "Methodological comparison for switch-circuit exit inequalities in unweighted random stirring. Whereas that preprint treats a common function at all exits, Mott.joint_exits handles input-dependent exit sets with a fourth power. No result from that preprint is assumed."
+    },
+    {
+      "title": "Infinite cycles in the interchange process in five dimensions",
+      "authors": [
+        "Dor Elboim",
+        "Allan Sly"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://arxiv.org/abs/2211.17023v3",
+      "location": "arXiv:2211.17023v3, Theorems 1 and 3.2",
+      "note": "Background context on infinite cycles in the high-dimensional random interchange process. No theorem from this paper is assumed."
+    },
+    {
+      "title": "Absence of infinite and macroscopic cycles in random interchange on the square lattice",
+      "authors": [
+        "Kou Misaki"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://hexagonmath.org/2612.06176v2",
+      "location": "Hexagon 2612.06176v2 (2026)",
+      "note": "Contrasting two-dimensional background result showing the absence of infinite and macroscopic cycles in fixed-time unweighted random interchange on the square lattice and square tori. No theorem from this paper is assumed."
+    },
+    {
+      "title": "A numerical study of the 3D random interchange and random loop models",
+      "authors": [
+        "Alessandro Barp",
+        "Edoardo Gabriele Barp",
+        "François-Xavier Briol",
+        "Daniel Ueltschi"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1088/1751-8113/48/34/345002",
+      "location": "Journal of Physics A: Mathematical and Theoretical 48, 345002 (2015)",
+      "note": "Background numerical context on ranked cycle-length distributions and Poisson–Dirichlet laws in three-dimensional random interchange. No numerical result enters any proof here."
+    }
+  ],
+  "related_formalizations": [
+    {
+      "id": "https://github.com/takkyu2/kitaev-gap-lean/tree/394492e58e470e328b7c784cdf43ac21ef6868e3",
+      "relationship": "adapts",
+      "note": "Companion Apache-2.0 formalization from which the local declaration and interface audit script (scripts/Interface.lean) and Lake Comparator wrapper were adapted. No proof modules are shared or imported."
+    },
+    {
+      "id": "https://github.com/takkyu2/square-interchange-lean/tree/fa79b21d60c40fdb39bb2cdc9e3cd5138e1dccad",
+      "relationship": "adapts",
+      "note": "Companion Apache-2.0 formalization from which the standalone package layout, independent Challenge specification pattern, and single-pass verification harness (scripts/check.py, scripts/verify.sh) were adapted. No proof modules are shared or imported."
+    },
+    {
+      "id": "https://github.com/takkyu2/interchange-3d4d-lean/tree/5d1555d90b27f211e54e1e42fbe9199107dd509f",
+      "relationship": "other",
+      "note": "Companion Apache-2.0 formalization establishing infinite and macroscopic cycles for unweighted random interchange in dimensions three and four; cited only for comparison with the physical canonical Bose–Hubbard model proved here. No code or proof is shared."
+    }
+  ],
+  "classification": {
+    "arxiv": [
+      "math-ph",
+      "cond-mat.quant-gas"
+    ],
+    "msc2020": [
+      "82B10",
+      "82B20",
+      "82B41"
+    ]
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "framework": "OpenAI Codex",
+        "tool_setup": "OpenAI Codex with Lean 4.36.0 and Mathlib v4.36.0. The agent designed and implemented the formal proofs, verification scripts, and documentation.",
+        "prompting_notes": "The author supplied the microscopic Bose–Hubbard model, target theorem statements, analytical proof ingredients, and verification constraints (zero sorryAx in proofs, standard three axioms only, and dual-kernel comparison via Lean and con-ron)."
+      }
+    ]
+  },
+  "status": {
+    "scope": "All thirteen comparison targets listed in comparator.json (in Solution.lean, Mott/Counting.lean, and Mott/Exit.lean) and their complete proof dependency closure are proved, with no proof module importing Challenge.lean. Each of the thirteen independent theorem declarations in Challenge.lean contains one intentional sorry placeholder; these thirteen placeholders are excluded from the proof sorry counts.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "main_results": [
+      {
+        "declaration": "Mott.tag_pair",
+        "file": "Mott/Counting.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Mott.largest_pair",
+        "file": "Mott/Counting.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Mott.particle_basis",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Mott.canonical_ensemble",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Mott.joint_histories",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Mott.equilibrium_response",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Mott.mesh_observables",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Mott.spacetime_activity",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Mott.canonical_projection",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Mott.charge_decay",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Mott.joint_exits",
+        "file": "Mott/Exit.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Mott.separation3D",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Mott.one_body_bound",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      }
+    ]
+  },
+  "fidelity": {
+    "divergences": "Lean works in dimensionless energy units with U = 1, hopping ratio r = t/U, and dimensionless inverse temperature B = βU = s/(2r²); for any physical repulsion U > 0, the physical free energy and equilibrium stiffness scale by U while the partition function, one-body correlations, permutation law, and total winding distribution are invariant (checked directly in scripts/Units.lean). The canonical occupation basis includes all nonnegative site occupations summing to N = V = L³ with no hard-core or local capacity truncation, and the thermodynamic limit L → ∞ runs over all integers L ≥ 3 at fixed physical parameters (s ≥ s₀ fixed first, then 0 < r ≤ r₀(s) fixed, then volume-independent constants C, c > 0). The equilibrium helicity modulus is normalized per spatial axis without averaging over the three axes and uses the total signed winding W_i summed over all particles rather than individual cycle windings. The term 'Mott' refers here to the strong-coupling unit-filling regime characterized by exponential decay of single-particle correlations and equilibrium stiffness; the formalization does not prove a zero-temperature spectral gap, existence of lim_{L→∞} P_{2,L}, sharp critical curves or optimal thresholds (s₀, r₀), decomposition or cancellation of individual cycle windings, ranked cycle-length distributions (such as Poisson–Dirichlet laws), positive-temperature compressibility, or optical Drude weights."
+  },
+  "review": {
+    "status": "self-assessed",
+    "notes": "Verified locally on macOS via scripts/verify.sh (a single clean build with full declaration, axiom, independent restatement, physical-unit conversion, exact finite-volume arithmetic, and interface audits), scripts/compare.sh (Lake Comparator with both Lean's default kernel and con-ron --jobs=2 --verified), and PalomarSubmission static validation. These checks constitute a local self-assessment and do not constitute independent peer review. See docs/Verification.md for the protocol and measured records."
+  },
+  "alignment": {
+    "targets": [
+      "Mott.tag_pair",
+      "Mott.largest_pair",
+      "Mott.particle_basis",
+      "Mott.canonical_ensemble",
+      "Mott.joint_histories",
+      "Mott.equilibrium_response",
+      "Mott.mesh_observables",
+      "Mott.spacetime_activity",
+      "Mott.canonical_projection",
+      "Mott.charge_decay",
+      "Mott.joint_exits",
+      "Mott.separation3D",
+      "Mott.one_body_bound"
+    ]
+  }
+}

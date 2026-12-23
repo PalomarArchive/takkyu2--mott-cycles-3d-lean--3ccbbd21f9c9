@@ -1,0 +1,50 @@
+Started 2026-12-23T10:54:26.798609Z
+Local external checker: con-ron --jobs=2 --verified
+WARNING: Sandbox disabled, this run is not trustworthy.
+Resolving dependencies
+Building Challenge
+⚠ [5240/5242] Replayed Challenge
+warning: Challenge.lean:398:8: declaration uses `sorry`
+warning: Challenge.lean:402:8: declaration uses `sorry`
+warning: Challenge.lean:408:8: declaration uses `sorry`
+warning: Challenge.lean:421:8: declaration uses `sorry`
+warning: Challenge.lean:438:8: declaration uses `sorry`
+warning: Challenge.lean:453:8: declaration uses `sorry`
+warning: Challenge.lean:471:8: declaration uses `sorry`
+warning: Challenge.lean:486:8: declaration uses `sorry`
+warning: Challenge.lean:498:8: declaration uses `sorry`
+warning: Challenge.lean:510:8: declaration uses `sorry`
+warning: Challenge.lean:521:8: declaration uses `sorry`
+warning: Challenge.lean:535:8: declaration uses `sorry`
+warning: Challenge.lean:551:8: declaration uses `sorry`
+Build completed successfully (5242 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Mott.tag_pair, Mott.largest_pair, Mott.particle_basis, Mott.canonical_ensemble, Mott.joint_histories, Mott.equilibrium_response, Mott.mesh_observables, Mott.spacetime_activity, Mott.canonical_projection, Mott.charge_decay, Mott.joint_exits, Mott.separation3D, Mott.one_body_bound, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+Build completed successfully (6000 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Mott.tag_pair, Mott.largest_pair, Mott.particle_basis, Mott.canonical_ensemble, Mott.joint_histories, Mott.equilibrium_response, Mott.mesh_observables, Mott.spacetime_activity, Mott.canonical_projection, Mott.charge_decay, Mott.joint_exits, Mott.separation3D, Mott.one_body_bound, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+Running con-ron kernel on solution
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 41852 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+      117.47 real       108.38 user        12.36 sys
+          3155427328  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              780761  page reclaims
+                4408  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   2  signals received
+               86825  voluntary context switches
+             1003131  involuntary context switches
+            95394342  instructions retired
+            48791197  cycles elapsed
+             2441672  peak memory footprint
+Ended 2026-12-23T10:56:24.284794Z (elapsed 117.49s, exit 0)
