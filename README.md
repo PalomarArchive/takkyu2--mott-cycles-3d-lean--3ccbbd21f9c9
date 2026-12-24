@@ -20,9 +20,9 @@ ratio $r = t / U$ is small and the temperature lies sufficiently below the
 virtual two-hop superexchange scale $2 t^2 / U$, charge transport and label
 exchange decouple: on-site repulsion $U$ exponentially suppresses open
 single-particle propagation and net torus winding $W_i$, whereas charge-neutral
-two-hop round trips $x \to y \to x$ (leading swap rate $\sim 2 t^2 / U$ per
-undirected bond) permute real-particle labels and drive three-dimensional cycle
-percolation. This formalization proves that in this deep strong-coupling
+two-hop round trips $x \to y \to x$ (at the perturbative two-hop exchange scale
+$2 t^2 / U$ per undirected bond) permute real-particle labels and drive
+three-dimensional cycle percolation. This formalization proves that in this deep strong-coupling
 unit-filling regime, **macroscopic real-particle permutation cycles coexist with
 exponentially decaying single-particle correlations, vanishing condensate
 fraction, and exponentially small equilibrium superfluid stiffness in the exact
@@ -70,8 +70,9 @@ $W_i$ is the **total** signed winding summed over all particles across the
 torus cut in direction $i$, and
 $F_{i, L}(\varphi) = -\beta^{-1} \log Z_{i, L}(\varphi)$ is the total free
 energy under a uniform boundary twist of total angle $\varphi$ along axis $i$
-(so $\Upsilon_{i, L}$ is the normalized twist free-energy curvature). Because
-$\lVert G_L \rVert \le B_0$ uniformly in $L$, both Bose–Einstein condensation
+(so $\Upsilon_{i, L}$ is the normalized twist free-energy curvature). Together
+with the exponential stiffness bound, the volume-uniform operator-norm bound
+$\lVert G_L \rVert \le B_0$ implies that both Bose–Einstein condensation
 ($\lVert G_L \rVert / L^3 \to 0$) and equilibrium superfluidity
 ($\Upsilon_{i, L} \to 0$) vanish in the thermodynamic limit. The exponential
 decay and operator-norm bounds alone hold at **every** fixed $s > 0$ for all
@@ -102,10 +103,10 @@ on Lean's three standard axioms (`propext`, `Classical.choice`, and
 | [`particle_basis`](Challenge.lean#L408) | Establishes the full canonical occupation basis with no cutoff, seam factorials $\prod_x n_x!$, orthonormal column inclusion, the square-root hopping intertwining relation, diagonal number operators, and the identity-trace cardinality formula. | [Solution](Solution.lean#L31) |
 | [`canonical_ensemble`](Challenge.lean#L421) | Verifies cubic-torus geometry ($L^3$ sites, $6L^3$ directed bonds, unique bond per nearest-neighbor pair), states placing all $L^3$ particles on a single site, positivity of $Z_L$, the symmetrized labelled trace identity, strict positivity and normalization of the permutation law `prob`, the cycle-sum formula for `pair`, the one-body insertion trace, and the finite-volume cycle bounds. | [Solution](Solution.lean#L46) |
 | [`joint_histories`](Challenge.lean#L438) | Constructs a single nonnegative path-integral measure (`mass`) whose marginals recover `prob`, together with an open-insertion measure (`openMass`) summing to $G_L(a, b) \ge 0$ with support bound $\mathrm{dist}(a, b) \le \mathrm{hops}$, trace sum $\sum_a G_L(a, a) = L^3$, and the exact zero-hopping trace including same-site label permutations. | [Solution](Solution.lean#L66) |
-| [`equilibrium_response`](Challenge.lean#L453) | Proves exact integer total winding ($D_i = L W_i$ and $L \lvert W_i \rvert \le \mathrm{hops}$), Hermiticity of the twisted Hamiltonian, positivity and reality of $Z_L(\varphi)$, the characteristic-function expansion, summability of $W_i^2$, two-sided differentiability $F_{i, L}'(0) = 0$ and $F_{i, L}''(0) = \mathbb{E}[W_i^2] / B$, and equality with `stiffness`. | [Solution](Solution.lean#L84) |
-| [`mesh_observables`](Challenge.lean#L471) | Proves fixed-volume convergence of the discrete-time routing sums (`boardSum`) as the microstep refinement $n \to \infty$ to $Z_L$, $G_L(x, y)$, and the moment generating function $\mathbb{E}[e^{a D_i}]$ of the total signed displacement $D_i$ along axis $i$. | [Solution](Solution.lean#L108) |
-| [`spacetime_activity`](Challenge.lean#L486) | Bounds the unnormalized weight `activity` of all occupation sectors sharing an exact active spacetime support $A$ by $\exp(-(w/32)\lvert A \rvert)$ for both closed and open joins, uniformly in the local capacity $K$, layer count $m$, microstep refinement $n$, and torus side $L \ge 3$ under real tilt $\lvert a \rvert \le 3$. | [Solution](Solution.lean#L125) |
-| [`canonical_projection`](Challenge.lean#L498) | At fixed temperature and weak hopping, finds a centering shift $\lvert h \rvert \le 1/8$ leaving the unit-filling canonical sector $D = Z_0$ unchanged while bounding every particle-number sector by $C D$ and the full grand sum `allBoard` by $C \sqrt{L^3} D$, uniformly in $K \ge 2$ and $n$. | [Solution](Solution.lean#L139) |
+| [`equilibrium_response`](Challenge.lean#L453) | Proves exact integer total winding on every positive-mass history ($D_i = L W_i$ and $L \lvert W_i \rvert \le \mathrm{hops}$), Hermiticity of the twisted Hamiltonian, positivity and reality of $Z_L(\varphi)$, the characteristic-function expansion, summability of $W_i^2$, two-sided differentiability $F_{i, L}'(0) = 0$ and $F_{i, L}''(0) = \mathbb{E}[W_i^2] / B$, and equality with `stiffness`. | [Solution](Solution.lean#L84) |
+| [`mesh_observables`](Challenge.lean#L471) | Proves fixed-volume convergence as the microstep refinement $n \to \infty$ of the closed discrete-time routing sum (`boardSum`) to $Z_L$, and of the open-insertion and tilted routing sums divided by the closed sum to $G_L(x, y)$ and the moment generating function $\mathbb{E}[e^{a D_i}]$ of the total signed displacement $D_i$ along axis $i$. | [Solution](Solution.lean#L108) |
+| [`spacetime_activity`](Challenge.lean#L486) | For $K \ge 1$, $w \ge 512$, $\lvert h \rvert \le 3/8$, and $0 \le r \le \mathrm{rateRadius}(w)$, bounds the unnormalized weight `activity` of all occupation sectors sharing an exact active spacetime support $A$ by $\exp(-(w/32)\lvert A \rvert)$ for both closed and open joins, uniformly in $K$, layer count $m$, microstep refinement $n$, and torus side $L \ge 3$ under real tilt $\lvert a \rvert \le 3$. | [Solution](Solution.lean#L125) |
+| [`canonical_projection`](Challenge.lean#L498) | At fixed temperature and weak hopping, for all sufficiently large $L$ and each $(K, n)$ with $K \ge 2$, finds a centering shift $\lvert h \rvert \le 1/8$ leaving the unit-filling canonical sector $D = Z_0$ unchanged while bounding every particle-number sector by $C D$ and the full grand sum `allBoard` by $C \sqrt{L^3} D$, with $C$ independent of $L, K, n$. | [Solution](Solution.lean#L139) |
 | [`charge_decay`](Challenge.lean#L510) | For **every** fixed $s > 0$, finds $r_0(s) > 0$ such that for all $0 < r \le r_0(s)$ and all $L \ge 3$, both $\lvert G_L(x, y) \rvert \le C e^{-c\thinspace\mathrm{dist}(x, y)}$ and $0 \le \mathrm{stiffness} \le C e^{-c L}$ hold simultaneously. | [Solution](Solution.lean#L152) |
 | [`joint_exits`](Challenge.lean#L521) | Proves the fourth-power simultaneous exit inequality $\mu^4 \le \prod_{j \in P} p_j$ (relating the simultaneous exit probability $\mu$ to the per-pin marginal probabilities $p_j$) for independent binary switches on a finite wiring with possible feedback and arbitrary input-dependent exit predicates $B(j, \cdot)$. | [Exit](Mott/Exit.lean#L62) |
 | [`separation3D`](Challenge.lean#L535) | Main theorem: proves the existence of $s_0 > 0$ such that for every fixed $s \ge s_0$, there exists $r_0(s) > 0$ such that for every fixed $0 < r \le r_0(s)$, exponential decay of $G_L$, exponential decay of `stiffness` along every axis, and $\liminf_{L \to \infty} P_{2, L} > 0$ all hold in the same canonical ensemble. | [Solution](Solution.lean#L168) |
@@ -120,17 +121,18 @@ $H_{\mathrm{phys}} = U H$. Consequently, the thermal matrix $e^{-B H}$, the
 partition function $Z_L$, the one-body correlation $G_L(x, y)$, the permutation
 law `prob`, and the winding distribution are invariant under rescaling $U$,
 while the physical free energy and equilibrium stiffness are $U \cdot \mathrm{freeEnergy}$
-and $U \cdot \mathrm{stiffness}$, respectively. This exact conversion to
-arbitrary $U > 0$ (including the two-sided second derivative of the physical
-free energy and the common constant $\max(1, U) C$) is checked independently
-from `Solution` alone in [`scripts/Units.lean`](scripts/Units.lean).
+and $U \cdot \mathrm{stiffness}$, respectively. The physical-unit conversion
+of `Mott.separation3D` to arbitrary $U > 0$ (including the two-sided second
+derivative of the physical free energy, the common constant $\max(1, U) C$, and
+the expanded cycle-sum formula for $P_2$) is checked independently from
+`Solution` alone in [`scripts/Units.lean`](scripts/Units.lean).
 
 | Component | Meaning |
 | --- | --- |
-| [Permutations and cycle statistics](Challenge.lean#L55) | `Wiring N` is `Equiv.Perm (Fin N)` and `orbit σ i` is the equivalence class of `i` under `σ.SameCycle` (including fixed points). `pair σ` averages $\lvert \mathrm{orbit}(\sigma, i) \setminus \lbrace i \rbrace \rvert / (N (N - 1))$ over $i$, which equals $\sum_{\mathcal{C}} \lvert \mathcal{C} \rvert (\lvert \mathcal{C} \rvert - 1) / (N (N - 1))$. |
+| [Permutations and cycle statistics](Challenge.lean#L55) | `Wiring N` is `Equiv.Perm (Fin N)` and `orbit σ i` is the equivalence class of `i` under `σ.SameCycle` (including fixed points). `pair σ` sums $\lvert \mathrm{orbit}(\sigma, i) \setminus \lbrace i \rbrace \rvert$ over $i \in \mathrm{Fin}\thinspace N$ and divides by $N (N - 1)$, which equals $\sum_{\mathcal{C}} \lvert \mathcal{C} \rvert (\lvert \mathcal{C} \rvert - 1) / (N (N - 1))$. |
 | [Canonical occupation and labelled bases](Challenge.lean#L78) | `Occ S N` consists of all site-occupation functions summing to $N$ with no local cap. `Config S N` records the position of each labelled particle. `boson N a b` is the matrix of $b_b^\dagger b_a$ in the normalized number basis (row index = initial state $u$, column index = final state $v$, entry $\sqrt{u_a v_b}$ when $v = u - \delta_a + \delta_b$), and `inclusion` embeds `Occ S N` isometrically into the symmetric subspace of `Config S N`. |
 | [Cubic torus and Hamiltonians](Challenge.lean#L140) | `Site L = Fin 3 → Fin L`, `Edge L = Site L × Fin 3 × Bool` ($6 L^3$ directed nearest-neighbor bonds for $L \ge 3$), and `separation` is the periodic $\ell^1$ graph distance. `H` and `labelledH` are the occupation-basis and labelled-basis Hamiltonians; `G r β x y` applies `boson (L^3) y x` ($b_x^\dagger b_y$) inside the trace, and `prob` normalizes `insertedTrace (labelledThermal L r β) σ` by $(L^3)!\thinspace Z_L$. |
-| [Path histories, open insertions, and twist](Challenge.lean#L192) | Shifting the diagonal by $\lambda = B (L^3)^2$ yields a nonnegative matrix exponential series over finite ordered `Word` histories. `mass` defines the closed joint probability law on `History L n`, while `openMass` inserts one unweighted hop `move (L^3) b a` at the time cut. `twistedH` multiplies each directed hop along axis $i$ by $e^{\mathrm{i} (\varphi / L) \mathrm{step}_i}$, and `stiffness` is $L^2 W_2 / (B L^3)$ (where $W_2 = \mathbb{E}[W_i^2]$), proved equal to $(L^2 / L^3) F''(0)$ with two-sided derivatives (`HasDerivAt`). |
+| [Path histories, open insertions, and twist](Challenge.lean#L192) | Shifting the diagonal by $\lambda = B (L^3)^2$ yields a nonnegative matrix exponential series over finite ordered `Word` histories. `mass` defines the closed joint probability law over finite-length histories `History L n` (normalized across all lengths $n \in \mathbb{N}$), while `openMass` inserts one unweighted hop `move (L^3) b a` at the time cut. `twistedH` multiplies each directed hop along axis $i$ by $e^{\mathrm{i} (\varphi / L) \mathrm{step}_i}$, and `stiffness` is $L^2 W_2 / (B L^3)$ (where $W_2 = \mathbb{E}[W_i^2]$), proved equal to $(L^2 / L^3) F''(0)$ with two-sided derivatives (`HasDerivAt`). |
 | [Discrete-time routing records](Challenge.lean#L270) | A `Film` partitions the period $B = (m + 1) w$ into $m + 1$ layers of width $w$, each subdivided into $n + 1$ microsteps of size $\delta = w / (n + 1)$, tracking destinations for up to $K$ particles per site. `activity` sums all occupation sectors sharing an exact active spacetime cell set $A$ (cells deviating from motionless single occupancy). |
 | [Quantifiers and operator norm](Challenge.lean#L364) | `Separation3D` chooses $s_0 > 0$ first, then quantifies over all real $s \ge s_0$, chooses $r_0(s) > 0$, quantifies over all real $0 < r \le r_0(s)$, fixes $B = \mathrm{beta}\; s\; r$, and asserts volume-uniform constants $C, c > 0$ for all integers $L \ge 3$ together with $0 < \liminf_{L \to \infty} P_{2, L}$. `densityOperator` wraps the complex matrix $(G_L(x, y))_{x, y}$ as a bounded linear operator on `EuclideanSpace ℂ (Site L)`. |
 
@@ -138,13 +140,15 @@ The finite-volume conventions are cross-checked independently in exact integer
 and rational arithmetic for the full 27-particle cube ($L = 3$, $N = V = 27$,
 $U = 1$) in [`scripts/finite_checks.py`](scripts/finite_checks.py), confirming
 $Z(0) = \binom{53}{26} = 973\thinspace 469\thinspace 712\thinspace 824\thinspace 056$,
-$P_2(0) = 1/28$ (from same-site seam permutations at $r = 0$, without forcing
-the identity), the leading nearest-neighbor $G$ coefficient of $B r$ equal to
-$27/14$, the leading three-hop single-axis winding coefficient of $(B r)^3$
-equal to $19683 / 406$, the corresponding leading $\Upsilon_i / U$ coefficient
-of $B^2 r^3$ equal to $6561 / 406$, and the two-wire switch counterexample
-illustrating why input-dependent exit sets require the fourth power in
-`joint_exits`.
+$P_2(0) = 1/28$ (at zero inverse temperature $B = 0$, from same-site seam
+permutations without forcing the identity), the leading nearest-neighbor $G$
+coefficient of $B r$ equal to $27/14$, the leading three-hop single-axis
+$\mathbb{E}[W_i^2]$ coefficient of $(B r)^3$ equal to $19683 / 406$, the
+corresponding leading $\Upsilon_i / U$ coefficient of $B^2 r^3$ equal to
+$6561 / 406$, and the two-wire switch counterexample
+($\mu = 1/2 > 1/4 = p_0 p_1$), which disproves the exponent-one product bound
+for input-dependent exit sets while `Mott.joint_exits` proves the fourth-power
+bound $\mu^4 \le \prod_{j \in P} p_j$.
 
 ## How the proof works
 
@@ -201,8 +205,11 @@ limit ($n \to \infty$ at fixed $L$) and then to the thermodynamic limit
    with zero hops (full-time columns), three or more hops, or large support are
    exponentially suppressed, leaving eligible isolated positive-delay
    nearest-neighbor round trips on the trial calendar ($x \to y$ followed by
-   $y \to x$) with candidate weight $\alpha \approx 2 w r^2$ (leading swap rate
-   $\sim 2 t^2 / U$ per undirected bond). Conditioned on a fixed
+   $y \to x$) with finite-mesh candidate weight
+   $\alpha \in [\tfrac{1}{2} w r^2, 2 w r^2]$
+   ([`bellRate_bounds`](Mott/TickRate.lean#L67)), matching the perturbative
+   two-hop exchange scale $2 t^2 / U$ per undirected bond. Conditioned on a
+   fixed
    occupation-and-destination film, the microscopic within-site wiring is
    uniform at every microstep. Registering each eligible round trip,
    straightening the microscopic wiring, and attaching an independent fair coin
@@ -212,16 +219,18 @@ limit ($n \to \infty$ at fixed $L$) and then to the thermodynamic limit
    and yields a finite feedback switch circuit in which a single realization of
    the coins governs every iterate without resampling.
 5. **Switch-circuit exit bounds, pin induction, and 3D spatial energy.**
-   For arbitrary binary switch circuits with feedback and input-dependent exit
-   sets $B(j, \cdot)$, an adaptive disclosure inequality yields `joint_exits`
-   ($\mu^4 \le \prod_{j \in P} p_j$). Exposing cycles that avoid a pin set $P$
-   and flipping a single unexposed switch preserves the product of the exposure
-   indicator with the payoff difference across its two inputs, establishing a
-   conditioned one-point harmonic equation and maximum principle (yielding
-   paths of possible switch transitions) without resampling. Combining backward
-   stopping searches with a hierarchical three-dimensional box-averaging energy
-   bound around sparse two-child defect trees closes a downward pin-avoidance
-   induction and rules out short-arc escapes to distant boxes.
+   For finite binary switch circuits with feedback, a strictly positive
+   normalized product coin law, fixed-input transposition flips, and
+   input-dependent exit sets $B(j, \cdot)$, an adaptive disclosure inequality
+   yields `joint_exits` ($\mu^4 \le \prod_{j \in P} p_j$). Exposing cycles that
+   avoid a pin set $P$ and flipping a single unexposed switch preserves the
+   product of the exposure indicator with the payoff difference across its two
+   inputs, establishing a conditioned one-point harmonic equation and maximum
+   principle (yielding paths of possible switch transitions) without resampling.
+   Combining backward stopping searches with a hierarchical three-dimensional
+   box-averaging energy bound around sparse two-child defect trees closes a
+   downward pin-avoidance induction and yields quantitative probability bounds
+   suppressing short-arc escapes to distant boxes.
 6. **Local path-insertion swap comparisons and stratified reservoir extraction.**
    Within each macrobox, averaging over a normalized menu of region-constrained
    endpoint-exchanging tracks between two distinct singly occupied initial sites
@@ -239,10 +248,11 @@ limit ($n \to \infty$ at fixed $L$) and then to the thermodynamic limit
    non-returning pairs against the sparse absorbing reservoir bounds the
    expected largest-cycle fraction $\mathbb{E}[\lambda_{\max}]$ below by a
    volume-independent constant $a_0 > 0$, giving
-   $a_0^2 \le (\mathbb{E}[\lambda_{\max}])^2 \le P_{2, L} + 1/L^3$. Passing to
-   $n \to \infty$ at fixed $L$ and then $L \to \infty$ along all integers yields
-   $\liminf_{L \to \infty} P_{2, L} \ge a_0^2 / 2 > 0$ at the exact same fixed
-   parameters $(s, r)$ where `charge_decay` holds.
+   $a_0^2 \le (\mathbb{E}[\lambda_{\max}])^2 \le P_{2, L}^{(n)} + 1/L^3$ on the
+   discrete-time mesh. Passing to $n \to \infty$ at fixed $L$ yields
+   $a_0^2 \le P_{2, L} + 1/L^3$, and then sending $L \to \infty$ along all
+   integers yields $\liminf_{L \to \infty} P_{2, L} \ge a_0^2 / 2 > 0$ at the
+   exact same fixed parameters $(s, r)$ where `charge_decay` holds.
 
 ### Where to find each step
 
@@ -389,8 +399,11 @@ dependency):
   context for ranked cycle-length distributions and Poisson–Dirichlet laws in
   three dimensions.
 
-No external theorem or numerical estimate is assumed as an axiom: every
-mathematical claim above is proved directly in Lean 4 over the pinned Mathlib.
+No external theorem or numerical estimate is assumed as an axiom: every formal
+theorem above is proved directly in Lean 4 over the pinned Mathlib (the
+standalone 27-particle expansion coefficients in
+[`scripts/finite_checks.py`](scripts/finite_checks.py) are independent Python
+convention checks rather than Lean inputs).
 
 ## Verification
 

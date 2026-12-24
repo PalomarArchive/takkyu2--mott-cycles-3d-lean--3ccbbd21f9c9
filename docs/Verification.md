@@ -36,10 +36,12 @@ and re-verified offline via `python3 -B scripts/check.py --manifest` and the
 | `./scripts/compare.sh` (total) | 117.49 s | Exit status 0; peak RSS 3,155,427,328 bytes; accepted by `con-ron` and Lean |
 | Combined local verification | 1,153.14 s | 19.22 minutes total |
 
-The first three rows are sub-stages inside `scripts/verify.sh`. Elapsed wall
-times and maximum resident set sizes (RSS) are reported by macOS
-`/usr/bin/time -l`; peak RSS measures a single-process high-water mark rather
-than the simultaneous sum across concurrent workers or a Linux cgroup limit.
+The first three rows are sub-stages inside `scripts/verify.sh` timed by Python's
+monotonic clock. Total wall times in rows 4–5 (`1,035.65 s` and `117.49 s`) use
+the wrapper's start/end wall-clock markers, while macOS `/usr/bin/time -l`
+reports `1035.64 s` and `117.47 s` real time alongside maximum resident set
+sizes (RSS); peak RSS measures a single-process high-water mark rather than the
+simultaneous sum across concurrent workers or a Linux cgroup limit.
 
 The `con-ron --jobs=2 --verified` replay took approximately **32.22 seconds**
 between the start and acceptance markers recorded in
@@ -84,8 +86,9 @@ dependencies) reachable from the 6,986 distinct local names in `Solution`:
    [`CITATION.cff`](../CITATION.cff) consistency,
    [`comparator.json`](../comparator.json) exactness, file-size and line-count
    limits, `module` headers, prohibited tokens (`sorry`, `axiom`,
-   `native_decide`, `unsafe`, `partial def`, `implemented_by`, etc.) outside
-   the thirteen intentional placeholders in `Challenge.lean`, and acyclicity
+   `native_decide`, `unsafe`, `partial def`, `implemented_by`, etc.) across all
+   Lean files outside `scripts/Interface.lean` and the thirteen intentional
+   placeholders in `Challenge.lean`, and acyclicity
    and full reachability of all 374 modules in the `Solution` import graph.
    The recorded manifest
    [docs/verification/sources.sha256](verification/sources.sha256) covers all
@@ -114,7 +117,8 @@ dependencies) reachable from the 6,986 distinct local names in `Solution`:
    * [`scripts/finite_checks.py`](../scripts/finite_checks.py), checking exact
      integer and rational formulas on the full 27-particle cube
      ($L = 3$, $N = V = 27$, $U = 1$)—including $Z(0)$, $P_2(0) = 1/28$,
-     nearest-neighbor $G$, leading three-hop axis winding, and the two-wire
+     nearest-neighbor $G$, leading three-hop single-axis $\mathbb{E}[W_i^2]$
+     coefficient, and the two-wire
      switch counterexample—against
      [`docs/finite-checks.out`](finite-checks.out).
    Every Lean check reported exclusively `[propext, Classical.choice, Quot.sound]`.
@@ -124,12 +128,13 @@ dependencies) reachable from the 6,986 distinct local names in `Solution`:
    input and traverses every local kernel declaration. It audited all 7,000
    module entries covering 6,986 distinct local names in `Solution` (5,081
    distinct theorems—5,095 theorem entries across modules, with the 14 repeated
-   entries being compiler-generated equational lemmas verified to share
-   identical constant records—1,547 definitions, 116 inductive types, 126
-   constructors, and 116 recursors) and all 129 non-placeholder declarations in
-   `Challenge` (26 theorems and 103 definitions), confirming body-for-body
-   equality of all 103 model definitions and exact type and dependency
-   agreement for all 13 targets via `Lake.Check.compareAt` and
+   entries being compiler-generated auxiliary lemmas (eight `.eq_1` and six
+   `.congr_simp` entries) verified to share identical constant records—1,547
+   definitions, 116 inductive types, 126 constructors, and 116 recursors) and
+   all 129 non-placeholder declarations in `Challenge` (26 theorems and 103
+   definitions), confirming body-for-body equality of all 103 model definitions
+   and exact type agreement, statement-dependency checks, and permitted-axiom
+   checks for all 13 targets via `Lake.Check.compareAt` and
    `Lake.Check.checkAxioms`.
 5. **Dual-kernel Lake Comparator replay.**
    [`scripts/compare.sh`](../scripts/compare.sh) confirms that the committed
@@ -154,7 +159,7 @@ dependencies) reachable from the 6,986 distinct local names in `Solution`:
 | `LICENSE` SHA-256 | `cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30` (verbatim Apache-2.0) |
 | `con-ron` binary SHA-256 | `7465bff67f9fdb1313bae4ad3cd32a876b8271bd09143e28c78ed452649fa6b3` |
 | `Lean SHA256` (378 Lean files) | `01bfd69f2eec5b13ea746fa68587fcc7c9d862e0f2d0371f11a0a3fc422ebf13` |
-| `Inputs SHA256` (391 verification inputs) | `d2517a0d83c0a09ba47d052d1ff6e0367601f11d474169dd01fb4a854c9cffd6` |
+| `Inputs SHA256` (391 verification inputs) | `1001d43a21d6fb9c1de2ec439028fd966a76ea5046fff382c4e9d41b9ffec0e6` |
 | Lean source inventory | 378 files, every file starting with `module`, longest file `Challenge.lean` at 559 physical lines |
 | `Challenge.lean` | 559 physical lines, 25,487 bytes; 36 pinned `Mathlib.*` submodule imports |
 

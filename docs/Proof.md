@@ -98,8 +98,10 @@ $$
 
 Replacing the volume-uniform prefactor $C$ by $\max(1, U) C$ yields both
 exponential bounds in physical units without changing $s_0$, $r_0(s)$, $c$, or
-$B_0$; this conversion is verified directly from `Solution` in
-[`scripts/Units.lean`](../scripts/Units.lean).
+$B_0$; the physical-unit conversion of `Mott.separation3D` (including two-sided
+twist differentiability of the physical free energy, $U$-scaling of stiffness,
+and the expanded cycle-sum formula for $P_2$) is verified directly from
+`Solution` in [`scripts/Units.lean`](../scripts/Units.lean).
 
 In [`Mott.separation3D`](../Solution.lean#L168), the quantifiers are ordered
 strictly as follows: first a finite real threshold $s_0 > 0$ is fixed; then for
@@ -136,8 +138,11 @@ p_L(\sigma)
       \bigl(e^{-B H_{\mathrm{lab}}}\bigr)_{X, X \circ \sigma}.
 $$
 
-Summing over $\sigma \in S_V$ recovers $Z_L$
-([`partition_trace`](../Mott/Canonical.lean#L23)), inserting `move V y x` at
+Summing the numerator traces
+$\sum_{X} (e^{-B H_{\mathrm{lab}}})_{X, X \circ \sigma}$ over $\sigma \in S_V$
+and dividing by $V!$ recovers $Z_L$
+([`partition_trace`](../Mott/Canonical.lean#L23)), so
+$\sum_{\sigma \in S_V} p_L(\sigma) = 1$; inserting `move V y x` at
 the time cut recovers $G_L(x, y)$
 ([`onebody_trace`](../Mott/Canonical.lean#L27)), and every permutation carries
 strictly positive probability ([`prob_pos`](../Mott/Model.lean#L22)). Even at
@@ -156,14 +161,15 @@ $$
 $$
 
 ([`pair_by_cycles`](../Mott/Model.lean#L46)). Averaging over any distribution
-$p$ on $S_N$ ($N \ge 2$) satisfies the exact finite-size identities
+$p$ on $S_N$ ($N \ge 2$) satisfies the exact finite-size relations
 $\mathbb{E}[\mathrm{tag}] = 1 + (N - 1) \mathbb{E}[\mathrm{pair}]$
 ([`tag_pair`](../Mott/Counting.lean#L29)) and
 $(\mathbb{E}[\lambda_{\max}])^2 \le \mathbb{E}[\mathrm{pair}] + 1 / N$
 ([`largest_pair`](../Mott/Counting.lean#L76)), where $\lambda_{\max}$ is the
 largest cycle-volume fraction. Notably, merely knowing that every cycle has
 length diverging as $V / \log L$ does not imply $\liminf P_{2,L} > 0$: if $V$
-is partitioned into $j \to \infty$ cycles of equal length $V / j$, every tag
+is partitioned into $j \to \infty$ cycles of equal length $V / j$ with
+$j = o(V)$, every tag
 length diverges while $P_{2,L} = (V / j - 1) / (V - 1) \to 0$.
 
 ### 1.3. Nonnegative path series and equilibrium twist curvature
@@ -179,7 +185,8 @@ On every closed history with positive mass, the total displacement $D_i$ along
 axis $i$ satisfies $D_i = L W_i$ and $L \lvert W_i \rvert \le \mathrm{hops}(w)$,
 where $W_i \in \mathbb{Z}$ is the total signed crossing of the seam
 $L - 1 \leftrightarrow 0$ summed over all particles
-([`winding_eq`](../Mott/Winding.lean#L98)). Under the twisted Hamiltonian
+([`winding_eq`](../Mott/Winding.lean#L98),
+[`winding_bound`](../Mott/Winding.lean#L138)). Under the twisted Hamiltonian
 `twistedH`, which attaches phase $\exp(\mathrm{i} (\varphi / L) \mathrm{step}(e, i))$
 to each directed hop $e$ along axis $i$, `twistedH` is Hermitian and writing
 $A = -B H(\varphi) / 2$ gives $e^{2A} = e^A (e^A)^\dagger$, so
@@ -227,9 +234,11 @@ $\sum_x u_x(u_x - 1)/2$ by $-(1/2 + h)(p - V)$, which vanishes identically in
 the canonical sector $p = V$. Because multiple simultaneous hops contribute
 $O(\delta^2)$, $S(\delta) = e^{\delta S'(0)} + o(\delta)$, and telescoping the
 product at fixed volume $L$ (with local capacity $K \ge V$ accommodating all
-canonical states) proves convergence as $n \to \infty$ of `boardSum` to $Z_L$,
-$G_L(x, y)$, and the total-displacement moment generating function
-$\mathbb{E}[e^{a D_i}]$ ([`board_open`](../Mott/Board.lean#L65),
+canonical states) proves convergence as $n \to \infty$ of the closed routing
+sum `boardSum` to $Z_L$, and of the open-insertion and tilted routing sums
+divided by the closed sum to $G_L(x, y)$ and the total-displacement moment
+generating function $\mathbb{E}[e^{a D_i}]$
+([`board_open`](../Mott/Board.lean#L65),
 [`displacement_mgf`](../Mott/Tilt.lean#L91),
 [`mesh_observables`](../Solution.lean#L108)). Keeping track of per-slot
 permutations across microsteps—where each fixed destination array has exactly
@@ -295,9 +304,11 @@ $q = 0$. Comparing stationary single-column vacancies and doublons at
 $h = \pm 1/8$ and applying the intermediate value theorem chooses
 $h \in [-1/8, 1/8]$ with zero mean excess charge (valid for all $K \ge 2$).
 
-Consider a full-time stationary vacancy column (an empty site across all $m + 1$
-layers). Let $X$ count realized stationary vacancy columns and let $Y$ sum the
-candidate weights of sites where such a column can be inserted. Double counting
+Consider an isolated full-time stationary vacancy component (a single empty
+site across all $m + 1$ layers whose neighboring spacetime cells are inactive).
+Let $X$ count realized isolated stationary vacancy components and let $Y$ sum
+the candidate weights of sites where such a component can be inserted. Double
+counting
 insertion against deletion relates adjacent charge sectors via
 
 $$
@@ -405,10 +416,11 @@ over the finitely many remaining small side lengths $L \ge 3$ completes
 
 ### 4.1. Suppressing non-exchange clusters and registering round trips
 
-Restrict to layer width $512 \le w \le 1024$ and set
-$r_{\ast} = r_{\max}(1024)$. In any positive-weight (locally routed) closed
-film, a connected active component cannot have exactly one hop. Any component
-touching a root cell that has zero hops (a full-time column), three or more hops
+Restrict to layer width $512 \le w \le 1024$, $\lvert h \rvert \le 3/8$, and
+$0 \le r \le r_{\ast} := r_{\max}(1024)$. In any positive-weight (locally
+routed) closed film, a connected active component cannot have exactly one hop.
+Any component touching a root cell that has zero hops (one or more adjacent
+full-time columns), three or more hops
 (including three-hop winding triangles at $L = 3$), or support size at least
 $d_{\mathrm{cut}}$ has exponentially weighted sum bounded by
 
@@ -431,11 +443,17 @@ $$
 \alpha = 2 w r^2 \thinspace \delta \sum_{g = 1}^{d_{\mathrm{cut}} (n + 1)} e^{-\delta g},
 $$
 
-with $\delta \sum_{g=1}^{d_{\mathrm{cut}}(n+1)} e^{-\delta g} \in [1/4, 1]$
-for $n + 1 \ge 2048$ and $d_{\mathrm{cut}} \ge 1$. Over the period
-$B = (m + 1) w = s / (2 r^2)$, multiplying by the fair-coin swap probability
-$1/2$ yields a leading swap rate $\sim 2 t^2 / U$ per undirected bond
-(cumulative swap intensity $s$).
+([`bellRate_eq`](../Mott/TickRate.lean#L55)), with
+$\delta \sum_{g=1}^{d_{\mathrm{cut}}(n+1)} e^{-\delta g} \in [1/4, 1]$
+for $512 \le w \le 1024$, $n + 1 \ge 2048$, and $d_{\mathrm{cut}} \ge 1$, hence
+$\alpha \in [\tfrac{1}{2} w r^2, 2 w r^2]$
+([`bellRate_bounds`](../Mott/TickRate.lean#L67)). Over the period
+$B = (m + 1) w = s / (2 r^2)$, summing over both bond orientations
+($2 (m + 1) \alpha \in [s/2, 2s]$) and weighting by the fair-coin swap
+probability $1/2$ yields a cumulative candidate swap weight of order
+$s = 2 \beta t^2 / U$ per undirected bond, matching the perturbative two-hop
+exchange scale $2 t^2 / U$ (with per-block trial frequency bounds proved in
+[`Timing.frequency`](../Mott/Blocks.lean#L129)).
 
 ### 4.2. Physical window acceptance and clock compression
 
@@ -447,16 +465,17 @@ realized calendar events against an independent reference lottery assigning
 no-event probability $1 / (1 + e \alpha)$ and probability
 $\alpha / (1 + e \alpha)$ to each directed bond bounds collision losses among
 eligible candidates by $(e \alpha)^2$ per trial
-([`proposal_bound`](../Mott/Calendar.lean#L112)),
+([`Calendar.proposal_bound`](../Mott/Calendar.lean#L112)),
 while whole-window residual, omitted-layer, cut-crossing, and finite-mesh
 simultaneous-exchange contributions are controlled separately
 ([`Thin.strays_bound`](../Mott/StrayRate.lean#L84),
 [`MeshSize.trial_windows`](../Mott/Trials.lean#L76),
 [`Timing.frequency`](../Mott/Blocks.lean#L129)). Window failures are not
-assumed independent across boxes; instead, for windows pairwise separated by
-distance at least $2 R_{\mathrm{sep}} \ge 4 q_0$, spatial separation and active
-component bounds yield a simultaneous failure bound of at most
-$2 e^{(2 - q_0) k}$ for any $k$ windows
+assumed independent across boxes; instead, in the grand ensemble under the
+window-size, mesh, and $\le e^{-2 q_0} / 2$ reference-failure hypotheses, for
+windows pairwise separated by distance at least $2 R_{\mathrm{sep}} \ge 4 q_0$,
+spatial separation and active component bounds yield a simultaneous failure
+bound of at most $2 e^{(2 - q_0) k}$ for any $k$ windows
 ([`Timing.simultaneous`](../Mott/TimeChoice.lean#L79)), where $q_0$ is the
 window-screening exponent. Local clock diagnostics (speed bounds for all coin
 realizations, relative coordinate separation under correlated direct swaps,
@@ -491,7 +510,8 @@ depending on disjoint sets of registered coins
 
 ### 5.1. Fourth-power simultaneous exit inequality
 
-For a binary switch circuit with feedback on a finite state space and a pin set
+For a finite binary switch circuit with feedback, a strictly positive
+normalized product coin law, fixed-input transposition flips, and a pin set
 $P$, follow each pin $j \in P$ forward until its first strictly positive hit of
 $P$ (`hitsExit`), allowing return to $j$ itself. Assign each pin $j \in P$ an
 individual exit predicate $B(j, \cdot)$, with marginal success probability
@@ -531,8 +551,11 @@ $$
   \le (2 q_1 + U_i) \log\frac{q_1}{q_0}
 $$
 
-has zero expectation over bit $i$ on the left-hand side and proves that the
-information functional
+has zero expectation over bit $i$ on the left-hand side and proves that, with
+$W_j$ denoting the conditional marginal acceptance probability of pin $j$ given
+the switches outside $S$ (handling zero-probability terms by convention in
+[`EntropyScalar.lean`](../Mott/EntropyScalar.lean#L61)), the information
+functional
 
 $$
 \Phi(S, W) = \mathbb{E}\!\left[
@@ -554,10 +577,11 @@ $\varepsilon^{\lvert T \rvert}$ ([`Switches.avoid`](../Mott/Switches.lean#L119))
 ### 5.2. Conditioned one-point flux and maximum principle
 
 Expose both the trajectories inspected by a stopping rule and all cycles
-avoiding the pin set $P$, and work on the conditional probability space sharing
+avoiding the pin set $P$ under the disjoint-input circuit hypotheses (`Gate`,
+`Built`), and work on the conditional probability space sharing
 this revealed snapshot (so every unrevealed switch $i \notin F(x)$ has both
 inputs $a_i, b_i$ on pinned cycles). Let $u$ and $v$ denote the conditional
-probabilities at wire inputs and outputs of lying on a backward arc originating
+probabilities at wire inputs and outputs of lying on a forward arc originating
 from $T$. For any unrevealed switch with swap probability $p_i$, inputs
 $(a_i, b_i)$, and outputs $(a_i', b_i')$, flipping the switch preserves the
 product of the revealed-snapshot indicator with the arc-ownership difference
@@ -576,7 +600,9 @@ $$
 ([`Switches.Snapshot.average`](../Mott/PinFlux.lean#L87)). Summing the
 resulting squared-norm drop $2 p_i (1 - p_i) (u(a_i) - u(b_i))^2$ over all free
 switches yields total dissipation $\lvert T \rvert - \sum_{j \in P} v(j)^2$
-([`Switches.Snapshot.energy`](../Mott/FluxEnergy.lean#L107)), and backward
+([`Switches.Snapshot.drop_sum`](../Mott/FluxEnergy.lean#L62),
+[`Switches.Snapshot.diff_sum`](../Mott/FluxEnergy.lean#L87),
+[`Switches.Snapshot.energy`](../Mott/FluxEnergy.lean#L107)), and backward
 propagation of maxima from any positive arrival point $z$ extracts a path of
 possible switch transitions (without intermediate hits of $P$) from an
 injection pin $k \in T$ preserving input flux at least $v(z)$
@@ -585,8 +611,9 @@ injection pin $k \in T$ preserving input flux at least $v(z)$
 ### 5.3. Multiscale 3D spatial energy, pin induction, and short-arc bounds
 
 Divide one compressed turn into $J$ rows and run a backward search from each
-test point in $T$ until entering the interior of its box or hitting the step
-cap $C_{\mathrm{lim}}$; stopping coins remain invariant on revelation, and
+test point in $T$ until entering the interior of its box or hitting the row
+cap $C_{\mathrm{lim}}$ (where each row contains $N + 1$ compressed steps);
+stopping coins remain invariant on revelation, and
 early stops produce one surviving high-flux point on each of $S$ preceding cuts
 ([`Current.peak`](../Mott/Peak.lean#L52)). Charging switch dissipation to the
 two participating particles and pulling back to row starts gives total squared
@@ -598,9 +625,11 @@ every accepted parent loses at most two children. Across two adjacent boxes of
 squared cost at most $E_{\mathrm{box}}$, averaging along face-orthogonal lines
 (using a coarse diameter estimate only on the at most four blocked lines)
 bounds the difference of box averages by $142 \sqrt{E_{\mathrm{box}} / b}$.
-Choosing $(142 \sigma)^2 \le b$ bounds the squared sum over any sample with
-multiplicity at most $K_{\mathrm{sp}} (\sigma^2 / 4)^k$ at height $k$ against a
-zero-valued absorbing box ([`BoxGrid.Sparse.energy`](../Mott/Packing.lean#L63),
+Choosing $(142 \sigma)^2 \le b$ bounds the squared sum over any sample of size
+at most $K_{\mathrm{sp}} 2^{n_{\ast}}$ with multiplicity at most
+$K_{\mathrm{sp}} (\sigma^2 / 4)^k$ at height $k$ (where each successful point
+produces at least $S$ high rows) against a zero-valued absorbing box
+([`BoxGrid.Sparse.energy`](../Mott/Packing.lean#L63),
 [`Atlas.Ground.high`](../Mott/HighRows.lean#L46)):
 
 $$
@@ -621,9 +650,10 @@ closing the pin-avoidance induction
 Two nested absorbing sets are chosen from the history prior to the coins: a
 sparse reservoir $E_-$ consisting of all sites and cuts in the leaves of a
 selected binary tree inside a box of height $n_{\ast}$ with
-$\lvert E_- \rvert \le J H^3 2^{n_{\ast}}$, and the full box $E_+$ of height
-$n_{\ast}$ with $\lvert E_+ \rvert \le J H^3 b^{3 n_{\ast}}$. To rule out short
-arcs reaching distant boxes at lifted sup-distance exceeding
+$\lvert E_- \rvert \le J H^3 2^{n_{\ast}}$ (which may be empty on bad
+realizations), and the full box $E_+$ of height
+$n_{\ast}$ with $\lvert E_+ \rvert \le J H^3 b^{3 n_{\ast}}$. To bound
+short-arc escape probabilities to distant boxes at lifted sup-distance exceeding
 $4 H b^k (m_{\ast} + 1)$, a single injection with positive terminal flux
 $h_{\ast}$ produces a high-flux path of possible switch transitions whose
 compressed jumps across safe boundaries are restored to physical
@@ -656,18 +686,21 @@ $i$ and $j$ lying within $t$ forward steps of each other in either direction
 Inside each of $N_{\mathrm{box}}$ pairwise disjoint macroboxes $D_\iota$, pick
 two sites $x_\iota, y_\iota$ connected by a path of length at most $A$ within
 $D_\iota$, and expose the first $T_{\mathrm{open}} = A c_{\ast}$ microsteps of
-the routing matrix ([`actual_tips`](../Mott/Opening.lean#L72)). Whenever
+the routing matrix ([`opening_unit`](../Mott/Opening.lean#L55),
+[`actual_tips`](../Mott/Opening.lean#L72)). Whenever
 $x_\iota \ne y_\iota$ and both sites are singly occupied at the cut, both
 particles remain stationary throughout the $T_{\mathrm{open}}$ opening
 microsteps, and the time-integrated occupancy load in $D_\iota$ during the
-opening window is at most $1$ (with $\delta T_{\mathrm{open}} \lvert D_\iota \rvert \le 1$),
+opening window is at most $1$ (with $\delta T_{\mathrm{open}} \lvert D_\iota \rvert \le 1$
+and $c_{\ast} \delta r \le 1$),
 we average over the normalized menu of all region-constrained
 endpoint-exchanging tracks of $A c_{\ast}$ microsteps inside $D_\iota$ while
 right-multiplying the cut permutation by their transposition; the subfamily of
 short time-slotted bidirectional paths of length at most $A$ yields a menu
 normalization of at least $(c_{\ast} \delta r)^{2 A}$. Averaging over this
 normalized menu induces a single deterministic involution $\Phi_\iota$ on
-$(u_{\mathrm{init}}, \sigma)$ with Radon–Nikodym distortion factor bounded by
+$(u_{\mathrm{init}}, \sigma)$ whose restricted transfer on the expanded
+opening histories has Radon–Nikodym reweighting factor bounded by
 $\lvert b_\iota \rvert \le H_{\ast} = e^{6} / (c_{\ast} \delta r)^{2 A}$, and
 the operators $\Phi_\iota$ on disjoint macroboxes commute
 ([`Parcel.gate`](../Mott/PhysicalExchange.lean#L20),
@@ -694,25 +727,27 @@ weighted drift bound [`MeshLaw.swap_drift`](../Mott/SwapDrift.lean#L60).
 
 For sub-boxes $A, B'$ inside a macrobox $D$, let $\rho_t(A)$ be the fraction of
 sites in $A$ that are singly occupied and lie on a cycle longer than $t$, and
-let $C_t(A, B')$ be the same-cycle fraction for independent uniform site pairs
-in $A \times B'$. Selecting two cutoffs $t_1 \ge t_2 > 0$ from disjoint
+let $C_t(A, B')$ be the fraction of independent uniform site pairs in
+$A \times B'$ where both sites are singly occupied and share a cycle of length
+strictly greater than $t$. Selecting two cutoffs $t_1 \ge t_2 > 0$ from disjoint
 candidate bands (each band family of size $W_b$) with expected boundary
 occupancy at most $V / W_b$ ([`threshold`](../Mott/Threshold.lean#L44)), we
-apply the swap balance both with unit weight ($m' = 0$) and with normalized
-weights $W_\iota = (d_A d_{B'})^{-1}$, where
+apply the swap balance error bounds both with unit weight ($m' = 0$) and with
+normalized weights $W_\iota = (d_A d_{B'})^{-1}$, where
 $d_A = \max\lbrace \rho_{t_2}(A), 1 / z \rbrace$ ($M_W = z^2$, $m' \le 2 t_2$;
 [`Bench.Good.plain`](../Mott/LocalBalance.lean#L55),
 [`Bench.Good.scaled`](../Mott/LocalBalance.lean#L77)).
 
-Subtracting the two unweighted identities controls
-$\mathbb{E}[(\rho_{t_1} - \rho_{t_2})^2] \le 4 \eta$
-([`Tip.two_levels`](../Mott/SmallMass.lean#L93)). Forming normalized
+Combining the two unweighted balance bounds together with the short-arc error
+bound controls $\mathbb{E}[(\rho_{t_1} - \rho_{t_2})^2] \le 4 \eta$
+([`Tip.two_levels`](../Mott/SmallMass.lean#L93),
+[`Settled.levels`](../Mott/Normalized.lean#L35)). Forming normalized
 per-cycle vectors indexed directly by subsets of labels (avoiding global cycle
 numbering across realizations) bounds the inner-product change between adjacent
 sub-boxes by $\alpha$ whenever $12 z^2 \eta \le \alpha^2$
 ([`Settled.adjacent`](../Mott/Normalized.lean#L50)). Walking across a macrobox
-$D$ of $G_{\mathrm{sub}}$ sub-boxes per side and averaging over all sub-box
-pairs yields
+$D$ of $G_{\mathrm{sub}}$ sub-boxes per side and averaging over a uniform
+macrobox index $D$ and all sub-box pairs yields
 
 $$
 \mathbb{E}\bigl[C_{t_1}(D, D)\bigr]
@@ -726,9 +761,11 @@ the bad-box fraction, low-density exceptions, and short-arc errors
 ([`MeshLaw.fraction`](../Mott/Screening.lean#L81),
 [`Atlas.Realization.early`](../Mott/Fast.lean#L93),
 [`Atlas.Realization.poorly`](../Mott/PoorAverage.lean#L40)). For the screening
-step, the grand-to-canonical factor $D_0 = O(\sqrt{V})$ is paid only once via
-an exponential moment over all bad-box subsets, keeping the bad-box expectation
-linear in the number of boxes.
+step, the grand-to-canonical factor (bounded via the relaxed $O(L^2)$ penalty
+in [`MeshSize.project`](../Mott/ProjectedMesh.lean#L67), even though the sharper
+$O(\sqrt{V})$ comparison also holds) is paid only once via an exponential moment
+over all bad-box subsets, keeping the bad-box expectation linear in the number
+of boxes.
 
 ### 6.3. Stratified sampling and sparse reservoir counting
 
@@ -736,12 +773,13 @@ Partition each macrobox $D$ into $M_s = 2^{n_{\ast}}$ congruent sub-blocks and
 choose one site per sub-block using a **single common uniform offset**. Retain
 the subset $T$ of sampled sites that are singly occupied, pass local screening,
 and lie outside the leaves of the absorbing reservoir $E_-$ (removing sites
-falling inside the reservoir leaves and charging them to the discarded-site
-fraction $\mathrm{disc}$). This sampling is deterministically sparse at every
-scale ([`BoxGrid.sparse_strata`](../Mott/StrataSparse.lean#L55)) while
-preserving $\mathbb{E}[C_{t_1}(D, D)]$ up to $2\thinspace\mathrm{disc}$ as a
-lower bound on the sampled pair fraction by Jensen's inequality
-([`Tip.cross_mix`](../Mott/Samplers.lean#L23)). On $T$, let $R_T$ count pins in
+falling inside the reservoir leaves and charging them to the history-averaged
+discarded-site fraction $\mathrm{disc}$). This sampling is deterministically
+sparse at every scale ([`BoxGrid.sparse_strata`](../Mott/StrataSparse.lean#L55))
+while preserving $\mathbb{E}[C_{t_1}(D, D)]$ up to $2\thinspace\mathrm{disc}$
+as a lower bound on the sampled pair fraction by Jensen's inequality
+([`Tip.cross_mix`](../Mott/Samplers.lean#L23),
+[`Strata.lower`](../Mott/Strata.lean#L80)). On $T$, let $R_T$ count pins in
 $T$ whose next hit of $E_- \cup T$ lies in $T$. Mapping every non-returning
 test point injectively to its next hit in $E_-$ within each cycle yields
 
@@ -833,8 +871,10 @@ dependency order without tuning any scale to a subsequence of side lengths:
    [`MeshLaw.center_pair`](../Mott/PanelGain.lean#L57) remove the centering
    shift $h$; [`Extent.continuous`](../Mott/Extent.lean#L57) sends $n \to \infty$
    at fixed $L$ to yield $a_0^2 \le P_{2,L} + 1 / L^3$ with
-   $a_0 = 1 / (8 c_{\mathrm{cov}} J H^3) > 0$. Once $1 / L^3 < a_0^2 / 2$, every
-   integer $L$ satisfies $P_{2,L} \ge a_0^2 / 2$, so
+   $a_0 = 1 / (8 c_{\mathrm{cov}} J H^3) > 0$. For all sufficiently large
+   integers $L$ satisfying the Stage 4–5 scale thresholds and
+   $1 / L^3 < a_0^2 / 2$, every such integer $L$ satisfies
+   $P_{2,L} \ge a_0^2 / 2$, so
    [`positive_pair_limit`](../Mott/Gain.lean#L81),
    [`Extent.infinite`](../Mott/Extent.lean#L68),
    [`Atlas.Base.macroscopic`](../Mott/Growth.lean#L66),
